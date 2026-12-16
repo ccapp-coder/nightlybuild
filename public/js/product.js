@@ -12,12 +12,22 @@
   var freeOver = null;
   var state = { color: null, size: null, qty: 1, img: null };
 
-  NB.api("/api/product?handle=" + encodeURIComponent(handle))
+  // The Worker writes this product into the page (#nb-product), so the page renders without
+  // a second request; the API is the fallback for an unmodified template.
+  var inline = null;
+  try {
+    var tag = document.getElementById("nb-product");
+    if (tag) inline = JSON.parse(tag.textContent);
+  } catch (e) {}
+  (inline && inline.product ? Promise.resolve(inline) : NB.api("/api/product?handle=" + encodeURIComponent(handle)))
     .then(function (res) { P = res.product; freeOver = res.freeShippingOverUS || null; init(); })
     .catch(function () {
       root.innerHTML = '<div class="container section"><h1>Not found</h1><p class="muted">That drop slipped away. <a href="/shop" style="color:var(--green)">Back to the shop</a>.</p></div>';
     });
 
+  // Main image: full width on phones, the gallery column (about 520 px) on desktop. The
+  // Worker preloads the same srcset and sizes, so the browser reuses that download.
+  var MAIN_SIZES = "(max-width: 860px) 100vw, 520px";
   function fullName() { return P.kind ? P.title + " " + P.kind : P.title; }
   function hasColors() { return P.colors.length && P.colors.some(function (c) { return c.name; }); }
   function hasSizes() { return P.sizes.length && P.sizes.some(Boolean); }
@@ -51,7 +61,7 @@
     return (
       '<div class="container section"><div class="product">' +
         '<div class="gallery">' +
-          '<div class="gallery-main"><img data-main alt="' + NB.esc(fullName()) + '" width="720" height="720"></div>' +
+          '<div class="gallery-main"><img data-main alt="' + NB.esc(fullName()) + '" width="720" height="720" fetchpriority="high" decoding="async" sizes="' + MAIN_SIZES + '"></div>' +
           '<div class="gallery-thumbs" data-thumbs></div>' +
         "</div>" +
         '<div class="buybox">' +
@@ -97,10 +107,16 @@
     var imgs = P.images.slice();
     if (state.img && imgs.indexOf(state.img) === -1) imgs.unshift(state.img);
     var main = root.querySelector("[data-main]");
-    if (state.img) main.src = state.img;
+    if (state.img && main.getAttribute("data-src") !== state.img) {
+      main.setAttribute("data-src", state.img);
+      var set = NB.srcset(state.img);
+      if (set) main.srcset = set; else main.removeAttribute("srcset");
+      main.src = NB.sized(state.img, 720);
+    }
     var thumbs = root.querySelector("[data-thumbs]");
     thumbs.innerHTML = imgs.map(function (src) {
-      return '<button data-thumb="' + NB.esc(src) + '" aria-current="' + (src === state.img) + '"><img src="' + NB.esc(src) + '" alt="" loading="lazy"></button>';
+      return '<button data-thumb="' + NB.esc(src) + '" aria-current="' + (src === state.img) + '" aria-label="Show image">' +
+        NB.img(src, "", { src: 160, widths: [160], sizes: "66px", w: 66, h: 66 }) + "</button>";
     }).join("");
     thumbs.querySelectorAll("[data-thumb]").forEach(function (b) {
       b.addEventListener("click", function () { state.img = b.getAttribute("data-thumb"); render(); });
@@ -159,7 +175,7 @@
         var inCart = NB.cart.items().map(function (i) { return i.productId; });
         var picks = res.products.filter(function (p) { return inCart.indexOf(p.id) === -1; }).slice(0, 6);
         if (!picks.length) { suggestRow.closest("[data-suggest-section]").style.display = "none"; return; }
-        suggestRow.innerHTML = picks.map(NB.cardHtml).join("");
+        suggestRow.innerHTML = NB.cards(picks, 0);
       })
       .catch(function () { suggestRow.closest("[data-suggest-section]").style.display = "none"; });
   }

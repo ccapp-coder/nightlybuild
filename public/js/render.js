@@ -12,9 +12,15 @@
     return '<span class="dots">' + shown + extra + "</span>";
   }
 
-  function cardHtml(p) {
+  // Card image slot: half the screen on phones (2 columns), a third on tablets, about
+  // 290 px in the desktop grid.
+  var CARD_SIZES = "(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 290px";
+
+  /** idx < eager loads at once (the first row); the first two get high fetch priority. */
+  function cardHtml(p, idx, eager) {
+    var first = typeof idx === "number" && typeof eager === "number" && idx < eager;
     var img = p.image
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.kind ? p.title + " " + p.kind : p.title) + '" loading="lazy" decoding="async" width="540" height="540">'
+      ? NB.img(p.image, p.kind ? p.title + " " + p.kind : p.title, { sizes: CARD_SIZES, src: 480, eager: first, high: first && idx < 2 })
       : "";
     // The title is the design name alone, so the chip says what it is (and which drop).
     var kind = p.kind || p.productType;
@@ -42,7 +48,11 @@
     return new Array(n).fill(one).join("");
   }
 
-  NB.cardHtml = cardHtml;
+  NB.cardHtml = function (p) { return cardHtml(p); };
+  /** Cards for a list, the first `eager` of them loaded at once (above the fold). */
+  NB.cards = function (list, eager) {
+    return list.map(function (p, i) { return cardHtml(p, i, eager || 0); }).join("");
+  };
   NB.dotsHtml = dotsHtml;
   NB.skeletonCards = skeletonCards;
 })();

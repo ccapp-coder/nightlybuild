@@ -88,12 +88,13 @@
 
     grid.className = "shop-groups";
     grid.style.display = "block";
-    grid.innerHTML = keys.map(function (k) {
+    grid.innerHTML = keys.map(function (k, gi) {
       var items = groups[k];
       var head = '<div class="drop-head"><h2 class="mono">' + NB.esc(k) + "</h2>" +
         '<span class="muted mono">' + items.length + " item" + (items.length === 1 ? "" : "s") + "</span></div>";
       return '<section class="drop-section">' + head +
-        '<div class="grid">' + items.map(NB.cardHtml).join("") + "</div></section>";
+        // Only the first row of the first section is above the fold on a phone.
+        '<div class="grid">' + NB.cards(items, gi === 0 ? 4 : 0) + "</div></section>";
     }).join("") || '<p class="muted">Nothing matches those filters.</p>';
 
     if (countEl) countEl.textContent = view.length + " item" + (view.length === 1 ? "" : "s");

@@ -137,6 +137,9 @@ async function serveProductPage(
     },
   };
 
+  const inlineData = { product: publicProduct(product, true), freeShippingOverUS: freeShippingOver(env, "US") };
+  const mainImage = initialImage(product);
+
   const res = await env.ASSETS.fetch(new Request(new URL("/product", url), request));
   if (!res.ok) return new Response(res.body, { status: res.status, headers: res.headers });
 
@@ -165,7 +168,15 @@ async function serveProductPage(
             `<meta property="og:url" content="${esc(canonical)}">` +
             `<meta name="twitter:title" content="${esc(fullName)}">` +
             `<meta name="twitter:description" content="${esc(description)}">` +
-            `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`,
+            `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>` +
+            // The product itself, so product.js renders at once instead of fetching it,
+            // and a preload for the main image so it starts with the HTML.
+            `<script type="application/json" id="nb-product">${JSON.stringify(inlineData).replace(/</g, "\\u003c")}</script>` +
+            (mainImage
+              ? `<link rel="preload" as="image" href="${esc(printifySized(mainImage, 720))}"` +
+                (printifySrcset(mainImage) ? ` imagesrcset="${esc(printifySrcset(mainImage))}" imagesizes="${MAIN_IMAGE_SIZES}"` : "") +
+                ` fetchpriority="high">`
+              : ""),
           { html: true }
         );
       },
@@ -487,6 +498,32 @@ async function apiWebhook(env: Env, ctx: ExecutionContext, request: Request): Pr
 }
 
 // ---- helpers ----
+
+/** The widths public/js/app.js offers in every srcset, and the product page's main slot. */
+const IMG_WIDTHS = [240, 360, 480, 720, 960];
+const MAIN_IMAGE_SIZES = "(max-width: 860px) 100vw, 520px";
+const PRINTIFY_IMG = /^https:\/\/images-api\.printify\.com\//;
+
+/** Printify's image service resizes with ?s=<width>; other URLs pass through. */
+export function printifySized(url: string, w: number): string {
+  if (!PRINTIFY_IMG.test(url)) return url;
+  return url + (url.includes("?") ? "&" : "?") + "s=" + w;
+}
+export function printifySrcset(url: string): string {
+  if (!PRINTIFY_IMG.test(url)) return "";
+  return IMG_WIDTHS.map((w) => `${printifySized(url, w)} ${w}w`).join(", ");
+}
+
+/** The image product.js shows first: the first colour's first available size. */
+export function initialImage(p: NBProduct): string | null {
+  const enabled = p.variants.filter((v) => v.is_enabled);
+  const color = p.colors.find((c) => c.name)?.name ?? null;
+  const ofColor = enabled.filter((v) => !color || v.color === color);
+  const bySize = p.sizes.length
+    ? p.sizes.map((s) => ofColor.find((v) => v.size === s)).find(Boolean)
+    : ofColor[0];
+  return bySize?.image ?? p.images[0] ?? null;
+}
 
 /** Design name plus kind, for places with no picture to say what it is: "X Hoodie". */
 function productName(p: NBProduct): string {

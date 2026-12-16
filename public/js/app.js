@@ -23,6 +23,31 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  // ---------- images ----------
+  // Printify mockups are 1200 px JPEGs (about 47 KB). Printify's image service resizes on
+  // request with ?s=<width> (400 px is about 8 KB), so every <img> gets a srcset of fixed
+  // widths and the browser picks the smallest that fills its slot. The zone has no
+  // Cloudflare Image Resizing, so there is no WebP/AVIF; see README "Performance".
+  var IMG_WIDTHS = [240, 360, 480, 720, 960];
+  function sized(url, w) {
+    if (!url || !/^https:\/\/images-api\.printify\.com\//.test(url)) return url;
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "s=" + w;
+  }
+  function srcset(url, widths) {
+    if (!/^https:\/\/images-api\.printify\.com\//.test(url || "")) return "";
+    return (widths || IMG_WIDTHS).map(function (w) { return sized(url, w) + " " + w + "w"; }).join(", ");
+  }
+  /** <img> with srcset, sizes, intrinsic size (no layout shift) and loading priority. */
+  function img(url, alt, o) {
+    o = o || {};
+    var set = srcset(url, o.widths);
+    return '<img src="' + esc(sized(url, o.src || 480)) + '"' +
+      (set ? ' srcset="' + esc(set) + '" sizes="' + esc(o.sizes || "100vw") + '"' : "") +
+      ' alt="' + esc(alt || "") + '" width="' + (o.w || 600) + '" height="' + (o.h || 600) + '"' +
+      (o.eager ? (o.high ? ' fetchpriority="high"' : "") : ' loading="lazy"') +
+      ' decoding="async"' + (o.attrs ? " " + o.attrs : "") + ">";
+  }
+
   function el(html) {
     var t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -240,7 +265,7 @@
     var variant = [i.color, i.size].filter(Boolean).join(" · ");
     return (
       '<div class="line" data-key="' + esc(keyOf(i)) + '">' +
-        '<div class="line-thumb">' + (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="" loading="lazy">' : "") + "</div>" +
+        '<div class="line-thumb">' + (i.thumb ? img(i.thumb, "", { src: 160, widths: [160], sizes: "64px", w: 64, h: 64 }) : "") + "</div>" +
         '<div><div class="line-title">' + esc(i.title) + "</div>" +
           (variant ? '<div class="line-variant">' + esc(variant) + "</div>" : "") +
           '<button class="line-remove" data-remove>Remove</button></div>' +
@@ -306,6 +331,9 @@
   window.NB = {
     money: money,
     priceRange: priceRange,
+    sized: sized,
+    srcset: srcset,
+    img: img,
     esc: esc,
     el: el,
     api: api,
