@@ -44,7 +44,7 @@
     var variant = [i.color, i.size].filter(Boolean).join(" · ");
     return (
       '<div class="line" data-key="' + NB.esc(NB.cart.keyOf(i)) + '">' +
-        '<a class="line-thumb" href="/p/' + NB.esc(i.handle || "") + '">' + (i.thumb ? NB.img(i.thumb, "", { src: 160, widths: [160], sizes: "64px", w: 64, h: 64 }) : "") + "</a>" +
+        '<a class="line-thumb" href="/p/' + NB.esc(i.handle || "") + '">' + (i.thumb ? NB.img(i.thumb, "", { src: 200, widths: [200], sizes: "64px", w: 64, h: 64 }) : "") + "</a>" +
         '<div><div class="line-title">' + NB.esc(i.title) + "</div>" +
           (variant ? '<div class="line-variant">' + NB.esc(variant) + "</div>" : "") +
           '<button class="line-remove" data-remove>Remove</button></div>' +

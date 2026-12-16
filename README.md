@@ -214,6 +214,59 @@ public rate pages list these as Economy rates and show Standard a little higher
 
 ---
 
+## Performance
+
+Lighthouse 12, mobile (Moto G Power emulation, simulated slow 4G), median of 5 runs,
+measured 2026-12-16. "Live" is nightlybuild.courtrightco.com before this work. "Local"
+is `wrangler dev --local` with the full 288-product catalog in KV, before and after.
+Local numbers are the fair before/after comparison; live adds Cloudflare's network.
+
+| Page | Run | Perf | LCP | CLS | FCP | Page weight |
+|---|---|---|---|---|---|---|
+| Home | live, before | 92 | 2.75 s | 0 | 2.68 s | 944 KB |
+| Home | local, before | 81 | 2.40 s | 0.265 | 2.37 s | 934 KB |
+| Home | local, after | **100** | **1.46 s** | **0** | 0.78 s | 202 KB |
+| Shop | live, before | 87 | 3.41 s | 0 | 2.76 s | 778 KB |
+| Shop | local, before | 73 | 2.66 s | 0.482 | 2.34 s | 768 KB |
+| Shop | local, after | **99** | **2.01 s** | **0** | 0.78 s | 204 KB |
+| Product | live, before | 92 | 2.79 s | 0 | 2.64 s | 957 KB |
+| Product | local, before | 91 | 2.32 s | 0.126 | 2.32 s | 944 KB |
+| Product | local, after | **100** | **1.37 s** | **0** | 0.77 s | 192 KB |
+
+Live CLS read 0 before only because the page painted after the products arrived; run
+locally (fast data) the same pages shifted. Shop LCP sits right on the 2 s line (runs
+from 1.84 s to 2.08 s): the shop has to fetch the catalog before it knows which image
+to show. Rendering the first row in the worker, as the product page does, would fix
+that, but `/shop` is a static asset today.
+
+What changed:
+
+- **Font.** JetBrains Mono is self-hosted (`public/fonts/`, latin subset, one 31 KB
+  variable woff2 covering 400 to 700) and preloaded. Fallback faces are metric-matched
+  (size-adjust and ascent/descent overrides for Menlo, Consolas, DejaVu Sans Mono and
+  Courier New) so the swap doesn't move text. No third-party font requests.
+- **Images.** Printify's image service resizes with `?s=`, but only into three sizes:
+  200 px (about 3 KB), 400 px (about 8 KB) and the 1200 px original (about 47 KB).
+  Every `<img>` has a srcset of exactly those widths, real `sizes`, and width/height.
+  Below-the-fold images are `loading="lazy"`; the first row is eager, the first two
+  `fetchpriority="high"`. The logo is a 72 px PNG instead of the full-size file.
+- **No WebP/AVIF.** The zone has no Cloudflare Image Resizing (`/cdn-cgi/image/`
+  returns 404). Turning on Images transformations for courtrightco.com would allow
+  `format=auto`; that is a dashboard setting and a cost decision, so it's not done.
+- **First paint never waits on Printify.** The catalog is served from KV
+  (stale-while-revalidate). The product page has its product JSON and an image preload
+  injected by the worker, so it needs no API round trip. Home loads only Featured.
+  Shop and home preload their one API call and preconnect to the image host.
+- **No layout shift.** Placeholders are the same size as real cards; the shop's
+  skeleton is in the HTML; product suggestions stay hidden until filled.
+- **Less to run.** Removed the infinite glow animations; the scroll scene animates
+  only transform and opacity; every external script is deferred.
+
+To re-measure: `lighthouse <url> --only-categories=performance --form-factor=mobile`
+five times per page and take the median.
+
+---
+
 ## Notes / decisions
 
 - **Prices are always recomputed server-side** at checkout from the live catalog. Client cart

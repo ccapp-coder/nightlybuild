@@ -20,7 +20,7 @@
   function cardHtml(p, idx, eager) {
     var first = typeof idx === "number" && typeof eager === "number" && idx < eager;
     var img = p.image
-      ? NB.img(p.image, p.kind ? p.title + " " + p.kind : p.title, { sizes: CARD_SIZES, src: 480, eager: first, high: first && idx < 2 })
+      ? NB.img(p.image, p.kind ? p.title + " " + p.kind : p.title, { sizes: CARD_SIZES, src: 400, eager: first, high: first && idx < 2 })
       : "";
     // The title is the design name alone, so the chip says what it is (and which drop).
     var kind = p.kind || p.productType;
@@ -40,11 +40,10 @@
     );
   }
 
+  // Same structure and classes as a real card (title, meta row, chip), so a placeholder is
+  // exactly as tall as the card that replaces it. public/shop.html holds a static copy.
   function skeletonCards(n) {
-    var one =
-      '<div class="card skeleton-card"><span class="card-media skeleton"></span>' +
-      '<span class="card-body"><span class="skeleton" style="height:14px;width:70%"></span>' +
-      '<span class="skeleton" style="height:14px;width:30%"></span></span></div>';
+    var one = '<div class="card skeleton-card" aria-hidden="true"><span class="card-media skeleton"></span><span class="card-body"><span class="card-title"><span class="skeleton sk-line"></span></span><span class="card-meta"><span class="price">&nbsp;</span></span><span class="tag-chip sk-chip">&nbsp;</span></span></div>';
     return new Array(n).fill(one).join("");
   }
 

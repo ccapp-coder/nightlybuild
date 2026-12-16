@@ -229,7 +229,14 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 }
 .card-media img { width: 100%; height: 100%; object-fit: cover; }
 .card-body { padding: 14px 15px 16px; display: flex; flex-direction: column; gap: 8px; }
-.card-title { font-family: var(--mono); font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+/* Titles always take two lines (clamped), so every card, and every placeholder, is the
+   same height and a loading grid never shifts. */
+.card-title {
+  font-family: var(--mono); font-size: 0.95rem; font-weight: 600; line-height: 1.3; min-height: 2.6em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sk-line { display: block; height: 1em; width: 72%; margin-top: .15em; }
+.sk-chip { visibility: hidden; }
 .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
 .price { font-family: var(--mono); font-weight: 700; font-size: 0.95rem; }
 .tag-chip { align-self: flex-start; font-family: var(--mono); font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; }
@@ -238,7 +245,7 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 .dots .more { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); }
 
 /* ---------- Filters ---------- */
-.toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; min-height: 46px; } /* filters fill in later; the row keeps its height */
 .select {
   font-family: var(--mono); font-size: 0.85rem;
   background: var(--panel); color: var(--text);
@@ -246,6 +253,9 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
   min-height: 42px; padding: 0 12px;
 }
 .filter-toggle { display: none; }
+/* Inline display:flex used to override the phone rule below, so the filters also rendered
+   in the toolbar on phones after the script ran (and pushed the grid down). */
+.desktop-filters { display: flex; gap: 12px; flex-wrap: wrap; }
 .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .chip {
   font-family: var(--mono); font-size: 0.8rem;

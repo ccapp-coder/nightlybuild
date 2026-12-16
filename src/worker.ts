@@ -173,7 +173,7 @@ async function serveProductPage(
             // and a preload for the main image so it starts with the HTML.
             `<script type="application/json" id="nb-product">${JSON.stringify(inlineData).replace(/</g, "\\u003c")}</script>` +
             (mainImage
-              ? `<link rel="preload" as="image" href="${esc(printifySized(mainImage, 720))}"` +
+              ? `<link rel="preload" as="image" href="${esc(printifySized(mainImage, 1200))}"` +
                 (printifySrcset(mainImage) ? ` imagesrcset="${esc(printifySrcset(mainImage))}" imagesizes="${MAIN_IMAGE_SIZES}"` : "") +
                 ` fetchpriority="high">`
               : ""),
@@ -500,7 +500,7 @@ async function apiWebhook(env: Env, ctx: ExecutionContext, request: Request): Pr
 // ---- helpers ----
 
 /** The widths public/js/app.js offers in every srcset, and the product page's main slot. */
-const IMG_WIDTHS = [240, 360, 480, 720, 960];
+const IMG_WIDTHS = [200, 400, 1200];
 const MAIN_IMAGE_SIZES = "(max-width: 860px) 100vw, 520px";
 const PRINTIFY_IMG = /^https:\/\/images-api\.printify\.com\//;
 

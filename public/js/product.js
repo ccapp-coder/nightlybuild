@@ -111,12 +111,12 @@
       main.setAttribute("data-src", state.img);
       var set = NB.srcset(state.img);
       if (set) main.srcset = set; else main.removeAttribute("srcset");
-      main.src = NB.sized(state.img, 720);
+      main.src = NB.sized(state.img, 1200);
     }
     var thumbs = root.querySelector("[data-thumbs]");
     thumbs.innerHTML = imgs.map(function (src) {
       return '<button data-thumb="' + NB.esc(src) + '" aria-current="' + (src === state.img) + '" aria-label="Show image">' +
-        NB.img(src, "", { src: 160, widths: [160], sizes: "66px", w: 66, h: 66 }) + "</button>";
+        NB.img(src, "", { src: 200, widths: [200], sizes: "66px", w: 66, h: 66 }) + "</button>";
     }).join("");
     thumbs.querySelectorAll("[data-thumb]").forEach(function (b) {
       b.addEventListener("click", function () { state.img = b.getAttribute("data-thumb"); render(); });
@@ -176,6 +176,8 @@
         var picks = res.products.filter(function (p) { return inCart.indexOf(p.id) === -1; }).slice(0, 6);
         if (!picks.length) { suggestRow.closest("[data-suggest-section]").style.display = "none"; return; }
         suggestRow.innerHTML = NB.cards(picks, 0);
+        // Shown only once filled, so it never sits under the product and then jumps.
+        suggestRow.closest("[data-suggest-section]").hidden = false;
       })
       .catch(function () { suggestRow.closest("[data-suggest-section]").style.display = "none"; });
   }

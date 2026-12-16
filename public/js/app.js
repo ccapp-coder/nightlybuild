@@ -25,10 +25,11 @@
   }
   // ---------- images ----------
   // Printify mockups are 1200 px JPEGs (about 47 KB). Printify's image service resizes on
-  // request with ?s=<width> (400 px is about 8 KB), so every <img> gets a srcset of fixed
-  // widths and the browser picks the smallest that fills its slot. The zone has no
-  // Cloudflare Image Resizing, so there is no WebP/AVIF; see README "Performance".
-  var IMG_WIDTHS = [240, 360, 480, 720, 960];
+  // request with ?s=<width>, but only into three buckets: s<=200 gives 200 px (3 KB),
+  // s<=400 gives 400 px (8 KB), anything larger gives the 1200 px original. So the srcset
+  // names exactly those widths and the browser picks the smallest that fills its slot.
+  // The zone has no Cloudflare Image Resizing, so no WebP/AVIF; see README "Performance".
+  var IMG_WIDTHS = [200, 400, 1200];
   function sized(url, w) {
     if (!url || !/^https:\/\/images-api\.printify\.com\//.test(url)) return url;
     return url + (url.indexOf("?") === -1 ? "?" : "&") + "s=" + w;
@@ -41,7 +42,7 @@
   function img(url, alt, o) {
     o = o || {};
     var set = srcset(url, o.widths);
-    return '<img src="' + esc(sized(url, o.src || 480)) + '"' +
+    return '<img src="' + esc(sized(url, o.src || 400)) + '"' +
       (set ? ' srcset="' + esc(set) + '" sizes="' + esc(o.sizes || "100vw") + '"' : "") +
       ' alt="' + esc(alt || "") + '" width="' + (o.w || 600) + '" height="' + (o.h || 600) + '"' +
       (o.eager ? (o.high ? ' fetchpriority="high"' : "") : ' loading="lazy"') +
@@ -265,7 +266,7 @@
     var variant = [i.color, i.size].filter(Boolean).join(" · ");
     return (
       '<div class="line" data-key="' + esc(keyOf(i)) + '">' +
-        '<div class="line-thumb">' + (i.thumb ? img(i.thumb, "", { src: 160, widths: [160], sizes: "64px", w: 64, h: 64 }) : "") + "</div>" +
+        '<div class="line-thumb">' + (i.thumb ? img(i.thumb, "", { src: 200, widths: [200], sizes: "64px", w: 64, h: 64 }) : "") + "</div>" +
         '<div><div class="line-title">' + esc(i.title) + "</div>" +
           (variant ? '<div class="line-variant">' + esc(variant) + "</div>" : "") +
           '<button class="line-remove" data-remove>Remove</button></div>' +

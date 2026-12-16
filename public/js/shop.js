@@ -12,7 +12,7 @@
   var view = [];
   var state = { type: "", color: "", drop: "", sort: "newest" };
 
-  grid.innerHTML = NB.skeletonCards(8);
+  // The placeholder cards are already in shop.html (no layout shift on first paint).
 
   NB.getCatalog()
     .then(function (products) {
