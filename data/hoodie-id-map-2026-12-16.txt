@@ -1,0 +1,75 @@
+# Nightly Build hoodie migration (JH001/OPT -> Gildan 18500/Monster Digital)
+# DONE (old id -> new id)
+6a64b7f5fa6c2bfd160864e8 -> 6b22b6c0d9a92548310912f5 SHOWED UP FOR MYSELF AGAIN
+6a64b7eed37c8b2bdf0fdc50 -> 6b22b86686a02291fa005236 PAGES BEFORE PILLOWS
+6a64b7e5d720d050280698c4 -> 6b22b953850df4311d03fcc4 SLOW LANE, RIGHT DIRECTION
+6a64b7dfd37c8b2bdf0fdc3b -> 6b22ba1fd73104680b014306 POURING INTO MY OWN CUP
+6a64b7d9d720d050280698c1 -> 6b22baaaa9b9f2cfcf0eeced RECEIPTS, NOT RESOLUTIONS
+6a64b7d1ad038fa7b50fbc46 -> 6b22bb6dbd1afe2879023e50 COMPOUNDING QUIETLY
+6a64b7cb0fdc0897750dec73 -> 6b22bbfbd9a9254831091925 THE 11PM CLUB
+6a64b7c3d37c8b2bdf0fdc38 -> 6b22bc843e219814e7020fe8 LATE SHIFT ON MYSELF
+6a64b7bdd720d050280698ae -> 6b22bd0cd73104680b0145a1 WHILE THE CITY SLEEPS
+6a64b7b6fa6c2bfd160864cd -> 6b22bd9c850df4311d0401a8 ONE PERCENT, NIGHTLY
+6a64b7b0d720d050280698a0 -> 6b22be264994c023310873ce SMALL HOURS, BIG PLANS
+6a64b7ab1c50def8930477ab -> 6b22beb3d224fb958d0824cc GAINS COMPILE OVERNIGHT
+6a465f301b973c4d59037323 -> 6b22bf551d91dee1c00a3627 STILL UNDEFEATED AGAINST THE SNOOZE BUTTON
+6a465f281b973c4d59037321 -> 6b22bfddd224fb958d08262f MY FIVE-YEAR PLAN IS TONIGHT'S TO-DO LIST
+6a465f2097b48cd6f2071a73 -> 6b22c071098f0df1fb04e186 SHIP NOW, SLEEP IN Q4
+6a465f15b706a0bfc50e067a -> 6b22c0e6098f0df1fb04e1ed TERROR-DRIVEN DEVELOPMENT
+6a465f0a7781e2d51606161b -> 6b22c15c559fc8202800d06f DARK MODE ISN'T A THEME, IT'S A PERSONALITY
+6a465f033d3b18cb590005ed -> 6b22c1d0afd7b37694012b85 I AUTOMATED MY JOB TO UNLOCK MORE JOBS
+6a465efa3d3b18cb590005e1 -> 6b22c245bd1afe28790243a9 EVERY BUG IS AN UNDOCUMENTED FEATURE OF THE NIGHT
+6a465ef31b973c4d59037280 -> 6b22c2df8a0798423404d311 33_pushed-to-prod-on-a-friday-living-on-the-edge
+6a465eec01695e02c20c52ad -> 6b22c33a7a91e7ddc7050568 32_my-growth-strategy-hope-and-good-ux
+6a465ee5a867fdbb420b7c01 -> 6b22c3c0cde8127a7608b502 RUNWAY: TECHNICALLY STILL A RUNWAY
+6a465edea867fdbb420b7bf3 -> 6b22c41c098f0df1fb04e51f 30_i-read-the-docs-so-you-dont-have-to
+6a465ed61b973c4d59037257 -> 6b22c4da7add2fea940c5a6c 29_product-market-fit-is-out-there-somewhere
+6a465ecbf9d349a8fe0da97d -> 6b22c54c2921bd49e40c1a35 28_the-only-on-time-meeting-was-with-myself
+6a465ec3a867fdbb420b7bc7 -> 6b22c5bebd1afe2879024777 27_ceo-cto-and-head-of-refilling-the-printer
+6a465ebab706a0bfc50e062a -> 6b22c62ddfdd47df6e032042 26_turning-coffee-into-commits
+6a465eafb706a0bfc50e0623 -> 6b22c69eafd7b37694013091 25_sleep-is-just-offline-mode
+6a465ea7e5aa0d9ddd0de384 -> 6b22c70d8a0798423404d8b1 24_its-not-procrastination-if-you-call-it-refactori
+6a465e9ea867fdbb420b7bb8 -> 6b22c7804994c02331087cf9 23_my-boss-is-my-backlog
+6a465e9601695e02c20c5264 -> 6b22c7eeafd7b376940131f7 22_work-life-balance-is-on-the-roadmap-q4-probably
+6a465e8ba867fdbb420b7bab -> 6b22c8602921bd49e40c1cfa 21_my-daily-standup-is-getting-out-of-bed
+6a465e83a867fdbb420b7ba2 -> 6b22c8cf50244c17b40e57a2 20_sudo-sleep-later
+6a465e7c74f5a13ed907f389 -> 6b22c940098f0df1fb04ea98 19_stars-aligned-tests-green
+6a465e7401695e02c20c5243 -> 6b22c9afe0aa93922a0f9f15 18_compiling-something-great
+6a465e6e31ce86b6fd0c6dc6 -> 6b22ca218a0798423404dce4 17_deployed-past-midnight
+6a465e6601695e02c20c523a -> 6b22ca91d224fb958d083068 16_still-standing-still-building
+6a465e5e3d3b18cb590005a5 -> 6b22cb028a0798423404de20 15_green-build-good-night
+6a465e57b706a0bfc50e05fe -> 6b22cb71bd1afe2879024e29 14_commit-to-the-dream
+6a465e5097b48cd6f20719e9 -> 6b22cbe28a0798423404dfd0 13_build-in-public
+6a465e48b706a0bfc50e05f8 -> 6b22cc517add2fea940c6277 12_the-dream-runs-nightly
+6a465e3d1b973c4d59037204 -> 6b22ccc22921bd49e40c228a 11_fueled-by-night
+6a465e36a867fdbb420b7b82 -> 6b22cd312921bd49e40c2328 10_peacefully-grinding
+6a465e2d3d3b18cb59000591 -> 6b22cda2cde8127a7608bfa3 09_its-on
+6a465e261b973c4d590371ec -> 6b22ce23d224fb958d08341b 08_wearing-the-company
+6a465e1fa867fdbb420b7b6d -> 6b22ce94e0aa93922a0fa5d0 07_started-from-a-blank-file
+6a465e181b973c4d590371e5 -> 6b22cf03ee74c426240db7a7 06_solo-not-alone
+6a465e11b706a0bfc50e05dd -> 6b22cf74e0aa93922a0fa6f6 05_midnight-meetings
+6a465e08f9d349a8fe0da907 -> 6b22cfe3dfdd47df6e032b19 04_founder-mode-on
+6a465dff01695e02c20c51f4 -> 6b22d0548a0798423404e55c 03_every-hat-one-head
+6a465df9f9d349a8fe0da8ff -> 6b22d0c350244c17b40e5ffe 02_betting-on-myself
+6a465df1a867fdbb420b7b57 -> 6b22d1346fe67e7af80ff83a 01_shipping-while-youre-sleeping
+6a447e1e12e8a56bf90c667c -> 6b22d1a48a0798423404e73b 20_its-not-a-bug-its-unscoped_apparel
+6a447e1529162f58bd086902 -> 6b22d2178a0798423404e805 19_rm-rf-doubts_apparel
+6a447e0c6ffc0e3b360d26ea -> 6b22d2858a0798423404e939 18_while-alive-build_apparel
+6a447e0112e8a56bf90c6634 -> 6b22d2f630907bdde60281aa 17_done-is-a-feature_apparel
+6a447df9837faa324c0d4480 -> 6b22d3655608fdda840a0a90 16_deploy-on-friday_apparel
+6a447df1b038d24b3201d510 -> 6b22d3d6924f4dc538013dcf 15_shipped-beats-perfect_apparel
+6a447de9837faa324c0d4471 -> 6b22d4450a7479b1ab0a4107 14_ship-first-pretty-later_apparel
+6a447de1837faa324c0d446b -> 6b22d4b636c011647e07f7e6 13_building-in-public-panicking-in-private_apparel
+6a447dda17d1547c160637b8 -> 6b22d525086ac3b325030140 12_cash-flow-love-language_apparel
+6a447dd0a03f30df7e085cbf -> 6b22d5973735c96bd002a973 11_standup-is-me-talking-to-myself_apparel
+6a447dc717d1547c160637ae -> 6b22d60513357c2d5d08ccd6 10_runway-anxiety-premium_apparel
+6a447dbf315ea31de6096b23 -> 6b22d677349298a656095b7f 09_customer-number-one-is-me_apparel
+6a447db7a03f30df7e085cad -> 6b22d6e613357c2d5d08cdd3 08_overnight-success_apparel
+6a447dad315ea31de6096b0f -> 6b22d75720492c39740a174a 07_quit-the-job-kept-the-hours_apparel
+6a447da517d1547c1606379d -> 6b22d7c66d7d9d1f7c0bead8 06_sleep-is-a-roadmap-item_apparel
+6a447d9b6ffc0e3b360d269e -> 6b22d8383715fb3e4a05b140 05_pre-revenue-post-doubt_apparel
+6a447d936ffc0e3b360d269a -> 6b22d8a636c011647e07fc91 04_revenue-personality-trait_apparel
+6a447d89315ea31de6096afd -> 6b22d91836c011647e07fce7 03_bootstrapped-and-caffeinated_apparel
+6a447d82837faa324c0d442d -> 6b22d987086ac3b32503055b 02_profitable-eventually_apparel
+6a447d7ba03f30df7e085c85 -> 6b22d9f915cf6ec2c6065e56 01_built-while-you-slept_apparel
+# TODO

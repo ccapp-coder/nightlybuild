@@ -40,8 +40,8 @@ SITE_URL = "https://nightlybuild.courtrightco.com"
 STRIPE_TAX = "on"
 # Flat US shipping, OFF while these stay commented out (checkout then charges Printify's
 # real cost). See README.md "Shipping" for what each cart costs before turning it on.
-# US_FLAT_SHIPPING_CENTS = "599"
-# US_FREE_SHIPPING_OVER_CENTS = "7500"
+US_FLAT_SHIPPING_CENTS = "599"
+US_FREE_SHIPPING_OVER_CENTS = "7500"
 # Stripe publishable key is safe to expose to the browser.
 STRIPE_PUBLISHABLE_KEY = "pk_test_REPLACE_ME"
 
