@@ -132,10 +132,46 @@ Manual deploy (if ever needed): `npm run deploy`.
 | `/api/catalog` | GET | Normalized product list (enabled variants only). `?refresh=1` bypasses cache. |
 | `/api/product?handle=` | GET | One product with full variants for the product page. |
 | `/api/suggest?product=ID` | GET | Up to 6 related products (same type or shared theme tag). |
+| `/api/featured` | GET | Up to 12 products for the home page's Featured strip (tag a product `featured` in Printify to pin it). |
+| `/api/quote` | POST | `{items, country}` → subtotal, shipping, total (cents), and `freeOver` when a free-shipping tier is on. |
 | `/api/checkout` | POST | `{items:[{variantId,quantity}]}` → re-prices server-side, returns Stripe session URL. |
 | `/api/stripe-webhook` | POST | Verifies signature, creates the Printify order. |
 | `/api/session?id=` | GET | Safe order summary for the success page. |
 | `/api/config` | GET | Public Stripe publishable key. |
+
+---
+
+## Shipping
+
+Checkout charges **Printify's real shipping cost** for the cart and country, read from each
+product's Printify shipping profile (`src/shipping.ts`) and passed to Stripe unchanged.
+
+A **flat US rate** is built in and **off**. Turn it on with two `[vars]` in `wrangler.toml`
+(cents, digits only):
+
+```toml
+US_FLAT_SHIPPING_CENTS = "599"        # $5.99 per US order
+US_FREE_SHIPPING_OVER_CENTS = "7500"  # free at $75 and up (leave out for no free tier)
+```
+
+US carts then pay the flat rate and the store absorbs the gap to Printify's cost. Other
+countries keep Printify's cost. Each flat-rate checkout logs both numbers (`wrangler tail`).
+
+Printify's US cost per order, priced by the live store on 2026-12-16:
+
+| Cart | Subtotal | Printify shipping | Shopper pays at $5.99 / free over $75 | Store absorbs |
+|---|---|---|---|---|
+| 1 tee | $26.50 | $4.49 | $5.99 | (gains $1.50) |
+| 2 tees | $53.00 | $6.58 | $5.99 | $0.59 |
+| 1 mug | $16.00 | $6.69 | $5.99 | $0.70 |
+| 1 tumbler | $47.00 | $10.99 | $5.99 | $5.00 |
+| 1 hoodie | $53.50 | $33.79 | $5.99 | $27.80 |
+| 2 hoodies | $107.00 | $47.78 | free | $47.78 |
+| hoodie + tee | $80.00 | $38.28 | free | $38.28 |
+
+The hoodie is the outlier: its print provider ships from outside the US, so Printify bills
+a US hoodie at its rest-of-world rate ($33.79 first, $13.99 each extra). Tees are $4.49
+first, $2.09 each extra.
 
 ---
 

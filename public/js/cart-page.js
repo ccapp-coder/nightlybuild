@@ -27,6 +27,7 @@
         "</select>" +
         '<div class="subtotal-row"><span class="muted">Subtotal</span><span class="price">' + money(NB.cart.subtotal()) + "</span></div>" +
         '<div class="subtotal-row"><span class="muted">Shipping</span><span class="price" data-shipping>…</span></div>' +
+        '<p class="muted" data-free-note style="display:none;font-size:0.8rem;margin:0 0 8px"></p>' +
         '<div class="subtotal-row"><span class="muted">Tax</span><span class="muted">At checkout</span></div>' +
         '<div class="subtotal-row"><span>Total</span><span class="price" data-total>…</span></div>' +
         '<button class="btn btn-primary btn-block" data-checkout style="margin-top:12px">Checkout</button>' +
@@ -68,7 +69,13 @@
     })
       .then(function (q) {
         if (seq !== quoteSeq) return;
-        shipEl.textContent = money(q.shipping);
+        shipEl.textContent = q.shipping === 0 ? "Free" : money(q.shipping);
+        var note = root.querySelector("[data-free-note]");
+        if (note) {
+          var gap = q.freeOver != null ? q.freeOver - q.subtotal : 0;
+          note.textContent = gap > 0 ? "Add " + money(gap) + " more for free US shipping." : "";
+          note.style.display = gap > 0 ? "" : "none";
+        }
         totalEl.textContent = money(q.total) + " + tax";
         btn.disabled = false;
       })

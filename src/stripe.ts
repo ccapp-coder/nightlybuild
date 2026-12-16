@@ -44,10 +44,13 @@ export async function createCheckoutSession(
     }
   });
 
-  // Shipping at Printify's real cost for this cart and country.
+  // Shipping as quoted: Printify's real cost, or the flat US rate when that is switched on.
   const us = shipping.country === "US";
   form.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
-  form.set("shipping_options[0][shipping_rate_data][display_name]", "Standard shipping");
+  form.set(
+    "shipping_options[0][shipping_rate_data][display_name]",
+    shipping.amount === 0 ? "Free shipping" : "Standard shipping"
+  );
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]", String(shipping.amount));
   form.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]", "usd");
   form.set("shipping_options[0][shipping_rate_data][tax_behavior]", "exclusive");

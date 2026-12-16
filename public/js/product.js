@@ -17,6 +17,7 @@
       root.innerHTML = '<div class="container section"><h1>Not found</h1><p class="muted">That drop slipped away. <a href="/shop" style="color:var(--green)">Back to the shop</a>.</p></div>';
     });
 
+  function fullName() { return P.kind ? P.title + " " + P.kind : P.title; }
   function hasColors() { return P.colors.length && P.colors.some(function (c) { return c.name; }); }
   function hasSizes() { return P.sizes.length && P.sizes.some(Boolean); }
 
@@ -31,7 +32,7 @@
   function active() { return variantFor(state.color, state.size); }
 
   function init() {
-    document.title = P.title + " · nightly build";
+    document.title = fullName() + " | nightly build";
     if (hasColors()) state.color = P.colors[0].name;
     if (hasSizes()) {
       var avail = sizesForColor(state.color);
@@ -49,18 +50,18 @@
     return (
       '<div class="container section"><div class="product">' +
         '<div class="gallery">' +
-          '<div class="gallery-main"><img data-main alt="' + NB.esc(P.title) + '" width="720" height="720"></div>' +
+          '<div class="gallery-main"><img data-main alt="' + NB.esc(fullName()) + '" width="720" height="720"></div>' +
           '<div class="gallery-thumbs" data-thumbs></div>' +
         "</div>" +
         '<div class="buybox">' +
-          '<p class="eyebrow">' + NB.esc(P.drop || P.productType) + "</p>" +
+          '<p class="eyebrow">' + NB.esc([P.kind || P.productType, P.drop].filter(Boolean).join(" · ")) + "</p>" +
           "<h1>" + NB.esc(P.title) + "</h1>" +
           '<div class="price price-lg" data-price></div>' +
           (hasColors() ? '<div class="opt-group"><h3>Color · <span data-color-name class="muted"></span></h3><div class="swatches" data-swatches></div></div>' : "") +
           (hasSizes() ? '<div class="opt-group"><h3>Size</h3><div class="sizes" data-sizes></div></div>' : "") +
           '<div class="opt-group"><h3>Quantity</h3><div class="qty"><button data-dec aria-label="Decrease">−</button><span data-qty>1</span><button data-inc aria-label="Increase">+</button></div></div>' +
           '<button class="btn btn-primary btn-block" data-add style="margin-top:8px">Add to cart</button>' +
-          '<p class="note" style="margin-top:22px">Printed on demand the moment you order. Most builds ship in 2–5 business days. No warehouse, no waste.</p>' +
+          '<p class="note" style="margin-top:22px">Printed on demand the moment you order. Most builds ship in 2 to 5 business days. No warehouse, no waste.</p>' +
           (P.description ? '<div class="opt-group"><h3>Details</h3><p class="desc">' + NB.esc(P.description) + "</p></div>" : "") +
         "</div>" +
       "</div></div>"
@@ -140,7 +141,7 @@
       variantId: av.id,
       productId: P.id,
       handle: P.handle,
-      title: P.title,
+      title: P.kind ? P.title + " · " + P.kind : P.title,
       color: av.color,
       size: av.size,
       price: av.price,

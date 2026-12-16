@@ -83,3 +83,51 @@ export async function shippingCents(env: Env, lines: ShipLine[], country: string
   }
   return total;
 }
+
+// ---- Flat US shipping (optional, off until both vars are set in wrangler.toml) ----
+//
+// With US_FLAT_SHIPPING_CENTS unset, checkout charges Printify's real cost, as it always
+// has. Set it and US carts pay that flat rate instead, free at or above
+// US_FREE_SHIPPING_OVER_CENTS (leave that unset for no free tier). Other countries keep
+// Printify's real cost either way. The store absorbs the difference, so check the numbers
+// in README.md ("Shipping") before turning it on.
+
+export interface FlatRule {
+  flat: number; // cents
+  freeOver: number | null; // cents, subtotal at which shipping is free
+}
+
+function cents(value: unknown): number | null {
+  const s = String(value ?? "").trim();
+  if (!/^\d+$/.test(s)) return null;
+  return Number(s);
+}
+
+/** The flat rule for this country, or null to charge Printify's real cost. */
+export function flatRule(env: Pick<Env, "US_FLAT_SHIPPING_CENTS" | "US_FREE_SHIPPING_OVER_CENTS">, country: string): FlatRule | null {
+  if (country !== "US") return null;
+  const flat = cents(env.US_FLAT_SHIPPING_CENTS);
+  if (flat === null) return null;
+  return { flat, freeOver: cents(env.US_FREE_SHIPPING_OVER_CENTS) };
+}
+
+/** What the shopper pays under a flat rule for a cart of this subtotal (cents). */
+export function flatShippingCents(rule: FlatRule, subtotal: number): number {
+  return rule.freeOver !== null && subtotal >= rule.freeOver ? 0 : rule.flat;
+}
+
+/**
+ * Shipping the shopper pays (cents). Always prices the cart with Printify first, so a cart
+ * Printify cannot ship still fails with "no_shipping" under a flat rate.
+ */
+export async function chargedShippingCents(
+  env: Env,
+  lines: ShipLine[],
+  country: string,
+  subtotal: number
+): Promise<{ charged: number; printify: number; flat: boolean }> {
+  const printify = await shippingCents(env, lines, country);
+  const rule = flatRule(env, country);
+  if (!rule) return { charged: printify, printify, flat: false };
+  return { charged: flatShippingCents(rule, subtotal), printify, flat: true };
+}

@@ -2,8 +2,9 @@
 import type { Env, NBProduct } from "./types";
 import { getCatalog, findProduct, findVariant } from "./printify";
 import { createCheckoutSession, verifyWebhook, retrieveSession, STORE_TAG, type CheckoutLine } from "./stripe";
-import { shippingCents, shipCountry, type ShipLine } from "./shipping";
+import { chargedShippingCents, flatRule, shipCountry, type ShipLine } from "./shipping";
 import { fulfillOrder } from "./fulfillment";
+import { pickFeatured } from "./featured";
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -24,7 +25,7 @@ export default {
       // slugs that do not exist. To a crawler that is one page duplicated across
       // unlimited URLs, so nothing on this store could rank on its own terms.
       if (pathname === "/p" || pathname.startsWith("/p/")) {
-        return await serveProductPage(pathname, request, env, url);
+        return await serveProductPage(pathname, request, env, url, ctx);
       }
 
       // Generated here rather than served from public/sitemap.xml, which listed
@@ -32,7 +33,7 @@ export default {
       // client-side, so there was no crawlable path to any product at all: not
       // from the sitemap, not from /shop. This is the only discovery route.
       if (pathname === "/sitemap.xml") {
-        return await serveSitemap(env);
+        return await serveSitemap(env, ctx);
       }
 
       // Everything else: static assets (html_handling maps /shop -> /shop.html, etc.)
@@ -83,7 +84,8 @@ async function serveProductPage(
   pathname: string,
   request: Request,
   env: Env,
-  url: URL
+  url: URL,
+  ctx: ExecutionContext
 ): Promise<Response> {
   const handle = decodeURIComponent(pathname.slice("/p/".length)).replace(/\/+$/, "");
 
@@ -94,7 +96,7 @@ async function serveProductPage(
     // through to the unmodified template instead: stale metadata beats a lie
     // about the page not existing.
     try {
-      const catalog = await getCatalog(env);
+      const catalog = await getCatalog(env, false, ctx);
       product = findProduct(catalog, handle);
     } catch (err: any) {
       console.error("catalog lookup failed for", handle, err?.message ?? err);
@@ -106,7 +108,9 @@ async function serveProductPage(
   if (!product) return notFoundPage(handle);
 
   const canonical = `${SITE_ORIGIN}/p/${encodeURIComponent(product.handle)}`;
-  const title = `${product.title} | nightly build`;
+  // The page shows the design name alone; the tab and search result keep the kind.
+  const fullName = productName(product);
+  const title = `${fullName} | nightly build`;
   const description = clamp(
     product.description || `${product.productType} from Nightly Build, printed on demand.`
   );
@@ -115,7 +119,7 @@ async function serveProductPage(
   const schema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.title,
+    name: fullName,
     description,
     image: product.images.length ? product.images : [`${SITE_ORIGIN}/img/og.png`],
     sku: product.handle,
@@ -156,10 +160,10 @@ async function serveProductPage(
       element(el) {
         el.append(
           `<link rel="canonical" href="${esc(canonical)}">` +
-            `<meta property="og:title" content="${esc(product!.title)}">` +
+            `<meta property="og:title" content="${esc(fullName)}">` +
             `<meta property="og:description" content="${esc(description)}">` +
             `<meta property="og:url" content="${esc(canonical)}">` +
-            `<meta name="twitter:title" content="${esc(product!.title)}">` +
+            `<meta name="twitter:title" content="${esc(fullName)}">` +
             `<meta name="twitter:description" content="${esc(description)}">` +
             `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`,
           { html: true }
@@ -177,10 +181,10 @@ async function serveProductPage(
 const SITEMAP_STATIC = ["/", "/shop", "/about", "/contact", "/privacy", "/terms"];
 
 /** sitemap.xml: the static pages plus every real product URL. */
-async function serveSitemap(env: Env): Promise<Response> {
+async function serveSitemap(env: Env, ctx: ExecutionContext): Promise<Response> {
   let handles: string[] = [];
   try {
-    const catalog = await getCatalog(env);
+    const catalog = await getCatalog(env, false, ctx);
     handles = catalog.products.map((p) => p.handle);
   } catch (err: any) {
     // Serve the static pages rather than a 500. A sitemap that errors teaches a
@@ -243,21 +247,23 @@ async function handleApi(
 ): Promise<Response> {
   switch (pathname) {
     case "/api/catalog":
-      return apiCatalog(env, url);
+      return apiCatalog(env, url, ctx);
+    case "/api/featured":
+      return apiFeatured(env, ctx);
     case "/api/product":
-      return apiProduct(env, url);
+      return apiProduct(env, url, ctx);
     case "/api/suggest":
-      return apiSuggest(env, url);
+      return apiSuggest(env, url, ctx);
     case "/api/config":
       return json({ publishableKey: env.STRIPE_PUBLISHABLE_KEY });
     case "/api/session":
       return apiSession(env, url);
     case "/api/quote":
       if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-      return apiQuote(env, request);
+      return apiQuote(env, request, ctx);
     case "/api/checkout":
       if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-      return apiCheckout(env, request);
+      return apiCheckout(env, request, ctx);
     case "/api/stripe-webhook":
       if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
       return apiWebhook(env, ctx, request);
@@ -267,9 +273,9 @@ async function handleApi(
 }
 
 // GET /api/catalog?refresh=1  -> full normalized catalog (enabled variants only)
-async function apiCatalog(env: Env, url: URL): Promise<Response> {
+async function apiCatalog(env: Env, url: URL, ctx: ExecutionContext): Promise<Response> {
   const refresh = url.searchParams.get("refresh") === "1";
-  const catalog = await getCatalog(env, refresh);
+  const catalog = await getCatalog(env, refresh, ctx);
   const products = catalog.products.map((p) => publicProduct(p));
   return json(
     { updatedAt: catalog.updatedAt, count: products.length, products },
@@ -278,11 +284,19 @@ async function apiCatalog(env: Env, url: URL): Promise<Response> {
   );
 }
 
+// GET /api/featured  -> the home page's Featured strip (up to 12 lean products).
+// Its own small request, so the home page no longer waits on the full 200 KB catalog.
+async function apiFeatured(env: Env, ctx: ExecutionContext): Promise<Response> {
+  const catalog = await getCatalog(env, false, ctx);
+  const products = pickFeatured(catalog.products).map((p) => publicProduct(p));
+  return json({ products }, 200, { "Cache-Control": "public, max-age=120" });
+}
+
 // GET /api/product?handle=... (or ?id=...)
-async function apiProduct(env: Env, url: URL): Promise<Response> {
+async function apiProduct(env: Env, url: URL, ctx: ExecutionContext): Promise<Response> {
   const key = url.searchParams.get("handle") ?? url.searchParams.get("id") ?? "";
   if (!key) return json({ error: "missing_handle" }, 400);
-  const catalog = await getCatalog(env);
+  const catalog = await getCatalog(env, false, ctx);
   const product = findProduct(catalog, key);
   if (!product) return json({ error: "not_found" }, 404);
   return json(
@@ -294,9 +308,9 @@ async function apiProduct(env: Env, url: URL): Promise<Response> {
 
 // GET /api/suggest?product=ID  -> up to 6 related products.
 // v1 logic: same product type OR a shared tag/theme, shuffled, capped.
-async function apiSuggest(env: Env, url: URL): Promise<Response> {
+async function apiSuggest(env: Env, url: URL, ctx: ExecutionContext): Promise<Response> {
   const key = url.searchParams.get("product") ?? "";
-  const catalog = await getCatalog(env);
+  const catalog = await getCatalog(env, false, ctx);
   const base = findProduct(catalog, key);
   const themeTags = new Set(
     (base?.tags ?? [])
@@ -345,9 +359,13 @@ async function apiSession(env: Env, url: URL): Promise<Response> {
 }
 
 /** Re-price a browser cart from the live catalog. Throws a user-safe message. */
-async function resolveLines(env: Env, items: any[]): Promise<{ lines: CheckoutLine[]; ship: ShipLine[] }> {
+async function resolveLines(
+  env: Env,
+  items: any[],
+  ctx: ExecutionContext
+): Promise<{ lines: CheckoutLine[]; ship: ShipLine[] }> {
   if (!Array.isArray(items) || !items.length) throw new Error("empty_cart");
-  const catalog = await getCatalog(env);
+  const catalog = await getCatalog(env, false, ctx);
   const lines: CheckoutLine[] = [];
   const ship: ShipLine[] = [];
   for (const item of items) {
@@ -362,7 +380,7 @@ async function resolveLines(env: Env, items: any[]): Promise<{ lines: CheckoutLi
     const variant = owner ? findVariant(owner, variantId) : undefined;
     if (!owner || !variant || !variant.is_enabled) throw new Error("invalid_item");
 
-    const namePieces = [owner.title];
+    const namePieces = [productName(owner)];
     if (variant.color) namePieces.push(variant.color);
     if (variant.size) namePieces.push(variant.size);
     lines.push({
@@ -380,8 +398,8 @@ async function resolveLines(env: Env, items: any[]): Promise<{ lines: CheckoutLi
   return { lines, ship };
 }
 
-// POST /api/quote  { items, country } -> { subtotal, shipping, total, country } (USD cents)
-async function apiQuote(env: Env, request: Request): Promise<Response> {
+// POST /api/quote  { items, country } -> { subtotal, shipping, total, country, freeOver } (USD cents)
+async function apiQuote(env: Env, request: Request, ctx: ExecutionContext): Promise<Response> {
   let payload: any;
   try {
     payload = await request.json();
@@ -390,17 +408,22 @@ async function apiQuote(env: Env, request: Request): Promise<Response> {
   }
   const country = shipCountry(payload?.country, request);
   try {
-    const { lines, ship } = await resolveLines(env, payload?.items);
+    const { lines, ship } = await resolveLines(env, payload?.items, ctx);
     const subtotal = lines.reduce((n, l) => n + l.unitAmount * l.quantity, 0);
-    const shipping = await shippingCents(env, ship, country);
-    return json({ country, subtotal, shipping, total: subtotal + shipping }, 200, { "Cache-Control": "no-store" });
+    const { charged } = await chargedShippingCents(env, ship, country, subtotal);
+    const freeOver = flatRule(env, country)?.freeOver ?? null;
+    return json(
+      { country, subtotal, shipping: charged, total: subtotal + charged, freeOver },
+      200,
+      { "Cache-Control": "no-store" }
+    );
   } catch (err: any) {
     return json({ error: String(err?.message ?? "quote_failed") }, 400);
   }
 }
 
 // POST /api/checkout  { items: [{ productId, variantId, quantity }], country }
-async function apiCheckout(env: Env, request: Request): Promise<Response> {
+async function apiCheckout(env: Env, request: Request, ctx: ExecutionContext): Promise<Response> {
   let payload: any;
   try {
     payload = await request.json();
@@ -411,8 +434,14 @@ async function apiCheckout(env: Env, request: Request): Promise<Response> {
   let resolved: { lines: CheckoutLine[]; ship: ShipLine[] };
   let shipping: number;
   try {
-    resolved = await resolveLines(env, payload?.items);
-    shipping = await shippingCents(env, resolved.ship, country);
+    resolved = await resolveLines(env, payload?.items, ctx);
+    const subtotal = resolved.lines.reduce((n, l) => n + l.unitAmount * l.quantity, 0);
+    const quote = await chargedShippingCents(env, resolved.ship, country, subtotal);
+    shipping = quote.charged;
+    if (quote.flat) {
+      // What the store absorbs (or keeps) on this cart: visible in `wrangler tail`.
+      console.log(`flat shipping: charged ${quote.charged}, Printify ${quote.printify}, subtotal ${subtotal}`);
+    }
   } catch (err: any) {
     return json({ error: String(err?.message ?? "checkout_failed") }, 400);
   }
@@ -456,6 +485,11 @@ async function apiWebhook(env: Env, ctx: ExecutionContext, request: Request): Pr
 
 // ---- helpers ----
 
+/** Design name plus kind, for places with no picture to say what it is: "X Hoodie". */
+function productName(p: NBProduct): string {
+  return p.kind ? `${p.title} ${p.kind}` : p.title;
+}
+
 // Public projection. Full=true keeps every variant for the product page;
 // list views drop per-variant arrays to stay lean.
 function publicProduct(p: NBProduct, full = false) {
@@ -463,6 +497,7 @@ function publicProduct(p: NBProduct, full = false) {
     id: p.id,
     handle: p.handle,
     title: p.title,
+    kind: p.kind,
     tags: p.tags,
     productType: p.productType,
     drop: p.drop,

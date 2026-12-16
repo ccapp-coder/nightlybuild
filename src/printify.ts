@@ -2,22 +2,46 @@
 import type { Env, Catalog, NBProduct, NBVariant, NBColor } from "./types";
 
 const PRINTIFY_API = "https://api.printify.com/v1";
-const CACHE_KEY = "catalog:v1";
-const CACHE_TTL_SECONDS = 600; // ~10 minutes
+// v2: products carry a display title and a kind. v1 entries simply expire.
+const CACHE_KEY = "catalog:v2";
+const LOCK_KEY = "catalog:v2:lock";
+/** After this the catalog is served stale while a fresh copy is built in the background. */
+const FRESH_MS = 10 * 60 * 1000;
+/** KV keeps a copy this long, so a visitor almost never waits on a full Printify rebuild. */
+const KEEP_SECONDS = 7 * 24 * 60 * 60;
 const UA = "nightlybuild-store/1.0 (+https://nightlybuild.courtrightco.com)";
 
-// --- Public: cached catalog with ?refresh bypass ---
-export async function getCatalog(env: Env, refresh = false): Promise<Catalog> {
+// --- Public: cached catalog, stale-while-revalidate ---
+//
+// Building the catalog reads every Printify page (288 products is 6 pages of 50) and took
+// 10 s or more. It used to live in KV for only 10 minutes, so the first visitor after each
+// expiry sat on skeleton cards for the whole rebuild. Now KV keeps the last good copy for a
+// week: a stale copy is served at once and refreshed in the background (ctx.waitUntil), and
+// only a truly empty cache, or ?refresh=1, waits on Printify.
+export async function getCatalog(env: Env, refresh = false, ctx?: ExecutionContext): Promise<Catalog> {
   if (!refresh) {
     const cached = await env.CATALOG_KV.get<Catalog>(CACHE_KEY, "json");
-    if (cached) return cached;
+    if (cached) {
+      if (ctx && Date.now() - (cached.updatedAt ?? 0) > FRESH_MS) {
+        ctx.waitUntil(revalidate(env).catch((err) => console.error("catalog refresh failed:", err?.message ?? err)));
+      }
+      return cached;
+    }
   }
+  return rebuild(env);
+}
+
+async function rebuild(env: Env): Promise<Catalog> {
   const catalog = await buildCatalog(env);
-  // KV TTL handles expiry; we also keep updatedAt for observability.
-  await env.CATALOG_KV.put(CACHE_KEY, JSON.stringify(catalog), {
-    expirationTtl: CACHE_TTL_SECONDS,
-  });
+  await env.CATALOG_KV.put(CACHE_KEY, JSON.stringify(catalog), { expirationTtl: KEEP_SECONDS });
   return catalog;
+}
+
+/** One background rebuild at a time (best effort: KV is eventually consistent). */
+async function revalidate(env: Env): Promise<void> {
+  if (await env.CATALOG_KV.get(LOCK_KEY)) return;
+  await env.CATALOG_KV.put(LOCK_KEY, "1", { expirationTtl: 60 });
+  await rebuild(env);
 }
 
 export function findProduct(catalog: Catalog, idOrHandle: string): NBProduct | undefined {
@@ -135,15 +159,19 @@ function normalizeProduct(p: any): NBProduct | null {
   }
 
   const tags: string[] = Array.isArray(p.tags) ? p.tags.map((t: any) => String(t)) : [];
-  const title = String(p.title ?? "Untitled");
+  const rawTitle = String(p.title ?? "Untitled");
+  const { name, kind } = displayName(rawTitle);
 
   return {
     id: String(p.id),
-    handle: slugify(title, String(p.id)),
-    title,
+    // The handle stays built from the full Printify title so every product URL that is
+    // already shared or indexed keeps working.
+    handle: slugify(rawTitle, String(p.id)),
+    title: name,
+    kind,
     description: stripHtml(String(p.description ?? "")),
     tags,
-    productType: detectType(title, tags),
+    productType: detectType(rawTitle, tags),
     drop: detectDrop(tags),
     priceMin,
     priceMax,
@@ -209,6 +237,16 @@ function detectDrop(tags: string[]): string | null {
     if (m) return m[1].trim();
   }
   return null;
+}
+
+/**
+ * Printify titles read "GAINS COMPILE OVERNIGHT - Nightly Build Hoodie". The store shows
+ * the design name alone and keeps what followed "Nightly Build" as the product kind.
+ */
+export function displayName(rawTitle: string): { name: string; kind: string | null } {
+  const m = rawTitle.match(/^(.*\S)\s+[-\u2013\u2014|]\s+nightly build\b\s*(.*)$/i);
+  if (!m) return { name: rawTitle.trim(), kind: null };
+  return { name: m[1].trim(), kind: m[2].trim() || null };
 }
 
 export function slugify(title: string, id: string): string {

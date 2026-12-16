@@ -14,9 +14,11 @@
 
   function cardHtml(p) {
     var img = p.image
-      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" width="540" height="540">'
+      ? '<img src="' + esc(p.image) + '" alt="' + esc(p.kind ? p.title + " " + p.kind : p.title) + '" loading="lazy" decoding="async" width="540" height="540">'
       : "";
-    var chip = p.drop ? '<span class="tag-chip">' + esc(p.drop) + "</span>" : '<span class="tag-chip">' + esc(p.productType) + "</span>";
+    // The title is the design name alone, so the chip says what it is (and which drop).
+    var kind = p.kind || p.productType;
+    var chip = '<span class="tag-chip">' + esc(p.drop ? kind + " · " + p.drop : kind) + "</span>";
     return (
       '<a class="card" href="/p/' + esc(p.handle) + '">' +
         '<span class="card-media">' + img + "</span>" +

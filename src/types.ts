@@ -15,6 +15,10 @@ export interface Env {
   SITE_URL: string;
   /** "on" = Stripe Tax calculates sales tax at checkout. */
   STRIPE_TAX: string;
+  /** Flat US shipping in cents. Unset = charge Printify's real cost (the default). */
+  US_FLAT_SHIPPING_CENTS?: string;
+  /** US carts at or above this subtotal (cents) ship free. Only used with the flat rate. */
+  US_FREE_SHIPPING_OVER_CENTS?: string;
 }
 
 // ---- Normalized catalog shapes (what the frontend consumes) ----
@@ -37,7 +41,8 @@ export interface NBColor {
 export interface NBProduct {
   id: string;
   handle: string;
-  title: string;
+  title: string; // display name, " - Nightly Build Hoodie" suffix removed
+  kind: string | null; // what the suffix named: "Hoodie", "T-Shirt", "Ceramic Mug 11oz"
   description: string; // plain text
   tags: string[];
   productType: "Tee" | "Mug" | "Tumbler" | "Hoodie" | "Other";
