@@ -24,6 +24,9 @@ export interface Env {
   SHIPPING_PRICING?: string;
   /** Card fee added to shipping before rounding, in basis points (300 = 3%). Default 300. */
   SHIPPING_FEE_BPS?: string;
+  /** Retail price by product type, cents: "Hoodie=5700,Tee=2900,Mug=1900,Tumbler=4900".
+   *  Overrides Printify's retail price everywhere (src/pricing.ts). */
+  RETAIL_PRICES_CENTS?: string;
 }
 
 // ---- Normalized catalog shapes (what the frontend consumes) ----

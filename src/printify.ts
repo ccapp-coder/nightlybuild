@@ -1,5 +1,6 @@
 // Printify catalog: fetch (paginated), normalize, and cache in KV.
-import type { Env, Catalog, NBProduct, NBVariant, NBColor } from "./types";
+import type { Env, Catalog, NBProduct, NBVariant, NBColor } from "./types.ts";
+import { parsePriceTable, priceCatalog } from "./pricing.ts";
 
 const PRINTIFY_API = "https://api.printify.com/v1";
 // v2: products carry a display title and a kind. v1 entries simply expire.
@@ -18,7 +19,15 @@ const UA = "nightlybuild-store/1.0 (+https://nightlybuild.courtrightco.com)";
 // expiry sat on skeleton cards for the whole rebuild. Now KV keeps the last good copy for a
 // week: a stale copy is served at once and refreshed in the background (ctx.waitUntil), and
 // only a truly empty cache, or ?refresh=1, waits on Printify.
+//
+// Every catalog read goes through here, so the store's price table (src/pricing.ts) is
+// applied once, on the way out, and the cached copy keeps Printify's own numbers.
 export async function getCatalog(env: Env, refresh = false, ctx?: ExecutionContext): Promise<Catalog> {
+  const raw = await getRawCatalog(env, refresh, ctx);
+  return priceCatalog(raw, parsePriceTable(env.RETAIL_PRICES_CENTS));
+}
+
+async function getRawCatalog(env: Env, refresh: boolean, ctx?: ExecutionContext): Promise<Catalog> {
   if (!refresh) {
     const cached = await env.CATALOG_KV.get<Catalog>(CACHE_KEY, "json");
     if (cached) {

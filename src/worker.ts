@@ -1,10 +1,10 @@
 // Nightly Build storefront Worker: static assets + /api/* (Printify + Stripe).
-import type { Env, NBProduct } from "./types";
-import { getCatalog, findProduct, findVariant } from "./printify";
-import { createCheckoutSession, verifyWebhook, retrieveSession, STORE_TAG, type CheckoutLine } from "./stripe";
-import { chargedShippingCents, flatRule, roundUpEnabled, shipCountry, type ShipLine } from "./shipping";
-import { fulfillOrder } from "./fulfillment";
-import { pickFeatured } from "./featured";
+import type { Env, NBProduct } from "./types.ts";
+import { getCatalog, findProduct, findVariant } from "./printify.ts";
+import { createCheckoutSession, verifyWebhook, retrieveSession, STORE_TAG, type CheckoutLine } from "./stripe.ts";
+import { chargedShippingCents, flatRule, freeShippingOver, roundUpEnabled, shipCountry, type ShipLine } from "./shipping.ts";
+import { fulfillOrder } from "./fulfillment.ts";
+import { pickFeatured } from "./featured.ts";
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -255,7 +255,7 @@ async function handleApi(
     case "/api/suggest":
       return apiSuggest(env, url, ctx);
     case "/api/config":
-      return json({ publishableKey: env.STRIPE_PUBLISHABLE_KEY });
+      return json({ publishableKey: env.STRIPE_PUBLISHABLE_KEY, freeShippingOverUS: freeShippingOver(env, "US") });
     case "/api/session":
       return apiSession(env, url);
     case "/api/quote":
@@ -300,7 +300,7 @@ async function apiProduct(env: Env, url: URL, ctx: ExecutionContext): Promise<Re
   const product = findProduct(catalog, key);
   if (!product) return json({ error: "not_found" }, 404);
   return json(
-    { product: publicProduct(product, true) },
+    { product: publicProduct(product, true), freeShippingOverUS: freeShippingOver(env, "US") },
     200,
     { "Cache-Control": "public, max-age=120" }
   );
@@ -411,9 +411,12 @@ async function apiQuote(env: Env, request: Request, ctx: ExecutionContext): Prom
     const { lines, ship } = await resolveLines(env, payload?.items, ctx);
     const subtotal = lines.reduce((n, l) => n + l.unitAmount * l.quantity, 0);
     const { charged } = await chargedShippingCents(env, ship, country, subtotal);
-    const freeOver = roundUpEnabled(env) ? null : (flatRule(env, country)?.freeOver ?? null);
+    const freeOver = roundUpEnabled(env) ? freeShippingOver(env, country) : (flatRule(env, country)?.freeOver ?? null);
+    // Per-line prices, so the cart can show exactly what Stripe will charge even when a
+    // price changed after the item went into the cart.
+    const priced = lines.map((l) => ({ productId: l.productId, variantId: l.variantId, unitAmount: l.unitAmount, quantity: l.quantity }));
     return json(
-      { country, subtotal, shipping: charged, total: subtotal + charged, freeOver },
+      { country, subtotal, shipping: charged, total: subtotal + charged, freeOver, lines: priced },
       200,
       { "Cache-Control": "no-store" }
     );
@@ -438,7 +441,7 @@ async function apiCheckout(env: Env, request: Request, ctx: ExecutionContext): P
     const subtotal = resolved.lines.reduce((n, l) => n + l.unitAmount * l.quantity, 0);
     const quote = await chargedShippingCents(env, resolved.ship, country, subtotal);
     shipping = quote.charged;
-    if (quote.flat) {
+    if (quote.flat || quote.charged === 0) {
       // What the store absorbs (or keeps) on this cart: visible in `wrangler tail`.
       console.log(`flat shipping: charged ${quote.charged}, Printify ${quote.printify}, subtotal ${subtotal}`);
     }

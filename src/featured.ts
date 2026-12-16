@@ -1,5 +1,5 @@
 // The home page "Featured" strip: a small, varied pick from the catalog.
-import type { NBProduct } from "./types";
+import type { NBProduct } from "./types.ts";
 
 export const FEATURED_MAX = 12;
 

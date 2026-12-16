@@ -424,3 +424,20 @@ p { margin: 0 0 1em; color: var(--text); }
 .drop-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid #1e242c; }
 .drop-head h2 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+
+/* ---------- Free US shipping: top bar, cart progress, product line ---------- */
+.ship-bar {
+  margin: 0; height: 30px; line-height: 30px; text-align: center;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em;
+  color: var(--text); background: #07090b; border-bottom: 1px solid var(--line);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 12px;
+}
+.free-line { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+.free-ship { margin: 4px 0 12px; }
+.free-ship-note { margin: 0 0 6px; font-size: 0.8rem; color: var(--muted); }
+.free-ship.is-free .free-ship-note { color: var(--green); }
+.free-ship-track { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.free-ship-fill {
+  display: block; height: 100%; background: var(--green);
+  transform: scaleX(0); transform-origin: left center; transition: transform 0.35s ease;
+}

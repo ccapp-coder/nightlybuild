@@ -38,14 +38,21 @@ PRINTIFY_SHOP_ID = "28049090"
 SITE_URL = "https://nightlybuild.courtrightco.com"
 # "on" = Stripe Tax adds sales tax at checkout (needs registrations in the Stripe dashboard).
 STRIPE_TAX = "on"
-# Flat US shipping, OFF while these stay commented out (checkout then charges Printify's
-# real cost). See README.md "Shipping" for what each cart costs before turning it on.
-# US_FLAT_SHIPPING_CENTS = "599"
-# US_FREE_SHIPPING_OVER_CENTS = "7500"
+# Retail prices by product type, in cents. The ONE place prices are set: product pages,
+# cards, cart, Stripe line items and order records all read these (src/pricing.ts).
+# Printify's own retail prices are ignored for these types. A size Printify prices higher
+# (the 2XL tee, +$6) keeps that upcharge on top. 2026-12-16.
+RETAIL_PRICES_CENTS = "Hoodie=5700,Tee=2900,Mug=1900,Tumbler=4900"
 # Break-even shipping: Printify's real cost plus the 3% card fee, rounded up to the next
-# whole dollar, every country. Takes priority over the flat rate above. 2026-12-16.
+# whole dollar, every country. 2026-12-16.
 SHIPPING_PRICING = "round_up"
 SHIPPING_FEE_BPS = "300"
+# Free US shipping when the cart subtotal reaches this (cents). US only; every other
+# country, and US carts under it, pay break-even shipping. The top bar, cart and product
+# page read it from the API (the static bar text is checked against it by npm test).
+US_FREE_SHIPPING_OVER_CENTS = "10000"
+# Flat US shipping, OFF (only used if SHIPPING_PRICING is removed).
+# US_FLAT_SHIPPING_CENTS = "599"
 # Stripe publishable key is safe to expose to the browser.
 STRIPE_PUBLISHABLE_KEY = "pk_test_REPLACE_ME"
 

@@ -1,5 +1,5 @@
 // Turn a completed Stripe session into a Printify order (idempotently).
-import type { Env } from "./types";
+import type { Env } from "./types.ts";
 
 const PRINTIFY_API = "https://api.printify.com/v1";
 const UA = "nightlybuild-store/1.0 (+https://nightlybuild.courtrightco.com)";

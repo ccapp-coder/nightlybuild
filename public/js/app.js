@@ -81,26 +81,59 @@
   function count() { return items.reduce(function (n, i) { return n + i.qty; }, 0); }
   function subtotal() { return items.reduce(function (n, i) { return n + i.price * i.qty; }, 0); }
 
+  // A line is one variant of one product. Printify reuses variant ids across every product
+  // on the same blank, so the variant id alone would merge two designs into one line.
+  function keyOf(i) { return i.productId + ":" + i.variantId; }
+  function byKey(key) { return items.find(function (i) { return keyOf(i) === key; }); }
+
   function add(item) {
     // item: {variantId, productId, title, color, size, price, thumb, handle}
-    var found = items.find(function (i) { return i.variantId === item.variantId; });
+    var found = byKey(keyOf(item));
     if (found) found.qty = Math.min(20, found.qty + (item.qty || 1));
     else items.push(Object.assign({}, item, { qty: item.qty || 1 }));
     save();
     toast("Added · " + item.title);
     openDrawer();
   }
-  function setQty(variantId, qty) {
-    var it = items.find(function (i) { return i.variantId === variantId; });
+  function setQty(key, qty) {
+    var it = byKey(key);
     if (!it) return;
     it.qty = Math.max(1, Math.min(20, qty));
     save();
   }
-  function remove(variantId) {
-    items = items.filter(function (i) { return i.variantId !== variantId; });
+  function remove(key) {
+    items = items.filter(function (i) { return keyOf(i) !== key; });
     save();
   }
   function clear() { items = []; save(); }
+
+  // Prices in the cart are what the server quoted, never what was stored at add time: a
+  // price change after an item went into the cart shows before checkout, not at Stripe.
+  function reprice(lines) {
+    var changed = false;
+    (lines || []).forEach(function (l) {
+      var it = byKey(l.productId + ":" + l.variantId);
+      if (it && typeof l.unitAmount === "number" && it.price !== l.unitAmount) { it.price = l.unitAmount; changed = true; }
+    });
+    if (changed) save();
+    return changed;
+  }
+  function quote(country) {
+    return api("/api/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        country: country || shipCountry() || "US",
+        items: items.map(function (i) { return { productId: i.productId, variantId: i.variantId, quantity: i.qty }; }),
+      }),
+    }).then(function (q) { reprice(q.lines); return q; });
+  }
+  var repricedOnce = false;
+  function refreshPrices() {
+    if (repricedOnce || !items.length) return;
+    repricedOnce = true;
+    quote().catch(function () {});
+  }
 
   function checkout(btn) {
     if (!items.length) return;
@@ -109,7 +142,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        country: shipCountry(),
+        country: shipCountry() || "US",
         items: items.map(function (i) { return { productId: i.productId, variantId: i.variantId, quantity: i.qty }; }),
       }),
     })
@@ -206,7 +239,7 @@
   function lineHtml(i) {
     var variant = [i.color, i.size].filter(Boolean).join(" · ");
     return (
-      '<div class="line" data-vid="' + i.variantId + '">' +
+      '<div class="line" data-key="' + esc(keyOf(i)) + '">' +
         '<div class="line-thumb">' + (i.thumb ? '<img src="' + esc(i.thumb) + '" alt="" loading="lazy">' : "") + "</div>" +
         '<div><div class="line-title">' + esc(i.title) + "</div>" +
           (variant ? '<div class="line-variant">' + esc(variant) + "</div>" : "") +
@@ -222,24 +255,25 @@
 
   function wireLineControls(root) {
     root.querySelectorAll(".line").forEach(function (row) {
-      var vid = Number(row.getAttribute("data-vid"));
+      var key = row.getAttribute("data-key");
       row.querySelector("[data-inc]").addEventListener("click", function () {
-        setQty(vid, qtyOf(vid) + 1);
+        setQty(key, qtyOf(key) + 1);
       });
       row.querySelector("[data-dec]").addEventListener("click", function () {
-        setQty(vid, qtyOf(vid) - 1);
+        setQty(key, qtyOf(key) - 1);
       });
-      row.querySelector("[data-remove]").addEventListener("click", function () { remove(vid); });
+      row.querySelector("[data-remove]").addEventListener("click", function () { remove(key); });
     });
   }
-  function qtyOf(vid) {
-    var it = items.find(function (i) { return i.variantId === vid; });
+  function qtyOf(key) {
+    var it = byKey(key);
     return it ? it.qty : 1;
   }
 
   function openDrawer() {
     ensureChrome();
     renderDrawer();
+    refreshPrices();
     backdropEl.hidden = false;
     requestAnimationFrame(function () {
       backdropEl.classList.add("open");
@@ -284,6 +318,9 @@
       remove: remove,
       setQty: setQty,
       clear: clear,
+      keyOf: keyOf,
+      reprice: reprice,
+      quote: quote,
       checkout: checkout,
       onChange: onChange,
       shipCountry: shipCountry,

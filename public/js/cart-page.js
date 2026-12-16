@@ -27,7 +27,10 @@
         "</select>" +
         '<div class="subtotal-row"><span class="muted">Subtotal</span><span class="price">' + money(NB.cart.subtotal()) + "</span></div>" +
         '<div class="subtotal-row"><span class="muted">Shipping</span><span class="price" data-shipping>…</span></div>' +
-        '<p class="muted" data-free-note style="display:none;font-size:0.8rem;margin:0 0 8px"></p>' +
+        '<div class="free-ship" data-free hidden>' +
+          '<p class="free-ship-note" data-free-note></p>' +
+          '<div class="free-ship-track" aria-hidden="true"><span class="free-ship-fill" data-free-fill></span></div>' +
+        "</div>" +
         '<div class="subtotal-row"><span class="muted">Tax</span><span class="muted">At checkout</span></div>' +
         '<div class="subtotal-row"><span>Total</span><span class="price" data-total>…</span></div>' +
         '<button class="btn btn-primary btn-block" data-checkout style="margin-top:12px">Checkout</button>' +
@@ -40,7 +43,7 @@
   function lineHtml(i) {
     var variant = [i.color, i.size].filter(Boolean).join(" · ");
     return (
-      '<div class="line" data-vid="' + i.variantId + '">' +
+      '<div class="line" data-key="' + NB.esc(NB.cart.keyOf(i)) + '">' +
         '<a class="line-thumb" href="/p/' + NB.esc(i.handle || "") + '">' + (i.thumb ? '<img src="' + NB.esc(i.thumb) + '" alt="" loading="lazy">' : "") + "</a>" +
         '<div><div class="line-title">' + NB.esc(i.title) + "</div>" +
           (variant ? '<div class="line-variant">' + NB.esc(variant) + "</div>" : "") +
@@ -59,22 +62,25 @@
     var totalEl = root.querySelector("[data-total]");
     var btn = root.querySelector("[data-checkout]");
     btn.disabled = true;
-    NB.api("/api/quote", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        country: NB.cart.shipCountry() || "US",
-        items: NB.cart.items().map(function (i) { return { productId: i.productId, variantId: i.variantId, quantity: i.qty }; }),
-      }),
-    })
+    // NB.cart.quote() also corrects any stored price to the server's; if one changed, the
+    // cart re-renders and quotes again, so every number on screen is the charged one.
+    NB.cart.quote()
       .then(function (q) {
         if (seq !== quoteSeq) return;
         shipEl.textContent = q.shipping === 0 ? "Free" : money(q.shipping);
-        var note = root.querySelector("[data-free-note]");
-        if (note) {
-          var gap = q.freeOver != null ? q.freeOver - q.subtotal : 0;
-          note.textContent = gap > 0 ? "Add " + money(gap) + " more for free US shipping." : "";
-          note.style.display = gap > 0 ? "" : "none";
+        var box = root.querySelector("[data-free]");
+        if (box) {
+          // Only US carts have a threshold (freeOver is null elsewhere).
+          var on = q.freeOver != null;
+          box.hidden = !on;
+          if (on) {
+            var gap = q.freeOver - q.subtotal;
+            box.querySelector("[data-free-note]").textContent = gap > 0
+              ? "Add " + money(gap) + " more for free US shipping."
+              : "You've got free US shipping.";
+            box.querySelector("[data-free-fill]").style.transform = "scaleX(" + Math.min(1, q.subtotal / q.freeOver) + ")";
+            box.classList.toggle("is-free", gap <= 0);
+          }
         }
         totalEl.textContent = money(q.total) + " + tax";
         btn.disabled = false;
@@ -89,11 +95,11 @@
 
   function wire() {
     root.querySelectorAll(".line").forEach(function (row) {
-      var vid = Number(row.getAttribute("data-vid"));
-      var q = NB.cart.items().find(function (i) { return i.variantId === vid; });
-      row.querySelector("[data-inc]").addEventListener("click", function () { NB.cart.setQty(vid, q.qty + 1); });
-      row.querySelector("[data-dec]").addEventListener("click", function () { NB.cart.setQty(vid, q.qty - 1); });
-      row.querySelector("[data-remove]").addEventListener("click", function () { NB.cart.remove(vid); });
+      var key = row.getAttribute("data-key");
+      var q = NB.cart.items().find(function (i) { return NB.cart.keyOf(i) === key; });
+      row.querySelector("[data-inc]").addEventListener("click", function () { NB.cart.setQty(key, q.qty + 1); });
+      row.querySelector("[data-dec]").addEventListener("click", function () { NB.cart.setQty(key, q.qty - 1); });
+      row.querySelector("[data-remove]").addEventListener("click", function () { NB.cart.remove(key); });
     });
     root.querySelector("[data-ship]").addEventListener("change", function () {
       NB.cart.setShipCountry(this.value);

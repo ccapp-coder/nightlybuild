@@ -9,10 +9,11 @@
     new URLSearchParams(location.search).get("handle") || "";
 
   var P = null;
+  var freeOver = null;
   var state = { color: null, size: null, qty: 1, img: null };
 
   NB.api("/api/product?handle=" + encodeURIComponent(handle))
-    .then(function (res) { P = res.product; init(); })
+    .then(function (res) { P = res.product; freeOver = res.freeShippingOverUS || null; init(); })
     .catch(function () {
       root.innerHTML = '<div class="container section"><h1>Not found</h1><p class="muted">That drop slipped away. <a href="/shop" style="color:var(--green)">Back to the shop</a>.</p></div>';
     });
@@ -57,6 +58,7 @@
           '<p class="eyebrow">' + NB.esc([P.kind || P.productType, P.drop].filter(Boolean).join(" · ")) + "</p>" +
           "<h1>" + NB.esc(P.title) + "</h1>" +
           '<div class="price price-lg" data-price></div>' +
+          (freeOver ? '<p class="free-line">Free US shipping on orders over ' + NB.money(freeOver) + "</p>" : "") +
           (hasColors() ? '<div class="opt-group"><h3>Color · <span data-color-name class="muted"></span></h3><div class="swatches" data-swatches></div></div>' : "") +
           (hasSizes() ? '<div class="opt-group"><h3>Size</h3><div class="sizes" data-sizes></div></div>' : "") +
           '<div class="opt-group"><h3>Quantity</h3><div class="qty"><button data-dec aria-label="Decrease">−</button><span data-qty>1</span><button data-inc aria-label="Increase">+</button></div></div>' +

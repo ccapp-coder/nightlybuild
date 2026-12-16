@@ -1,7 +1,7 @@
 // Real shipping cost for a cart, from each product's Printify shipping profile.
 // Per product type (blueprint + provider): the first unit pays the first-item rate, every
 // other unit the additional-item rate. Grouping by blueprint can only over-estimate.
-import type { Env, NBProduct } from "./types";
+import type { Env, NBProduct } from "./types.ts";
 
 const PRINTIFY_API = "https://api.printify.com/v1";
 const UA = "nightlybuild-store/1.0 (+https://nightlybuild.courtrightco.com)";
@@ -133,6 +133,28 @@ export function roundUpEnabled(env: Pick<Env, "SHIPPING_PRICING">): boolean {
   return String(env.SHIPPING_PRICING ?? "").trim() === "round_up";
 }
 
+// ---- Free US shipping over a threshold (US_FREE_SHIPPING_OVER_CENTS) ----
+//
+// US carts whose subtotal (after the store's prices) reaches the threshold ship free; the
+// store absorbs Printify's cost. Below it, and in every other country, break-even shipping
+// as above. International carts never ship free.
+
+/** The free-shipping threshold (cents) for this country, or null when there is none. */
+export function freeShippingOver(env: Pick<Env, "US_FREE_SHIPPING_OVER_CENTS">, country: string): number | null {
+  if (country !== "US") return null;
+  const over = cents(env.US_FREE_SHIPPING_OVER_CENTS);
+  return over && over > 0 ? over : null;
+}
+
+export function qualifiesForFreeShipping(
+  env: Pick<Env, "US_FREE_SHIPPING_OVER_CENTS">,
+  country: string,
+  subtotal: number
+): boolean {
+  const over = freeShippingOver(env, country);
+  return over !== null && subtotal >= over;
+}
+
 /**
  * Shipping the shopper pays (cents). Always prices the cart with Printify first, so a cart
  * Printify cannot ship still fails with "no_shipping" under a flat rate.
@@ -145,6 +167,7 @@ export async function chargedShippingCents(
 ): Promise<{ charged: number; printify: number; flat: boolean }> {
   const printify = await shippingCents(env, lines, country);
   if (roundUpEnabled(env)) {
+    if (qualifiesForFreeShipping(env, country, subtotal)) return { charged: 0, printify, flat: false };
     const bps = cents(env.SHIPPING_FEE_BPS) ?? 300;
     return { charged: roundUpShippingCents(printify, bps), printify, flat: false };
   }

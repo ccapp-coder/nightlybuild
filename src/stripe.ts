@@ -1,5 +1,5 @@
 // Stripe Checkout (hosted) with real shipping and Stripe Tax, plus webhook verification.
-import type { Env } from "./types";
+import type { Env } from "./types.ts";
 
 const STRIPE_API = "https://api.stripe.com/v1";
 
