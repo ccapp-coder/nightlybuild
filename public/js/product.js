@@ -72,9 +72,9 @@
           (hasColors() ? '<div class="opt-group"><h3>Color · <span data-color-name class="muted"></span></h3><div class="swatches" data-swatches></div></div>' : "") +
           (hasSizes() ? '<div class="opt-group"><h3>Size</h3><div class="sizes" data-sizes></div></div>' : "") +
           '<div class="opt-group"><h3>Quantity</h3><div class="qty"><button data-dec aria-label="Decrease">−</button><span data-qty>1</span><button data-inc aria-label="Increase">+</button></div></div>' +
-          '<button class="btn btn-primary btn-block" data-add style="margin-top:8px">Add to cart</button>' +
-          '<p class="note" style="margin-top:22px">Printed on demand the moment you order. Most builds ship in 2 to 5 business days. No warehouse, no waste.</p>' +
-          (P.description ? '<div class="opt-group"><h3>Details</h3><p class="desc">' + NB.esc(P.description) + "</p></div>" : "") +
+          '<div class="add-row"><button class="btn btn-primary btn-block" data-add>Add to cart</button></div>' +
+          '<p class="note">Printed on demand the moment you order. Most builds ship in 2 to 5 business days. No warehouse, no waste.</p>' +
+          (P.description ? '<div class="details"><h3 class="details-h">Details</h3><p class="desc">' + NB.esc(P.description) + "</p></div>" : "") +
         "</div>" +
       "</div></div>"
     );
