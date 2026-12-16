@@ -116,6 +116,23 @@ export function flatShippingCents(rule: FlatRule, subtotal: number): number {
   return rule.freeOver !== null && subtotal >= rule.freeOver ? 0 : rule.flat;
 }
 
+// ---- Break-even shipping (SHIPPING_PRICING = "round_up") ----
+//
+// The shopper pays what Printify charges us to ship, plus the card fee on that amount,
+// rounded UP to the next whole dollar. Shipping can never cost the store money, and the
+// rounding is the only margin (a few cents to under a dollar). Every country, no free tier.
+
+/** Printify cost (cents) -> what the shopper pays (cents), rounded up to a whole dollar. */
+export function roundUpShippingCents(printifyCents: number, feeBps = 300): number {
+  if (!Number.isFinite(printifyCents) || printifyCents <= 0) return 0;
+  const withFee = Math.ceil((printifyCents * (10000 + Math.max(0, feeBps))) / 10000);
+  return Math.ceil(withFee / 100) * 100;
+}
+
+export function roundUpEnabled(env: Pick<Env, "SHIPPING_PRICING">): boolean {
+  return String(env.SHIPPING_PRICING ?? "").trim() === "round_up";
+}
+
 /**
  * Shipping the shopper pays (cents). Always prices the cart with Printify first, so a cart
  * Printify cannot ship still fails with "no_shipping" under a flat rate.
@@ -127,6 +144,10 @@ export async function chargedShippingCents(
   subtotal: number
 ): Promise<{ charged: number; printify: number; flat: boolean }> {
   const printify = await shippingCents(env, lines, country);
+  if (roundUpEnabled(env)) {
+    const bps = cents(env.SHIPPING_FEE_BPS) ?? 300;
+    return { charged: roundUpShippingCents(printify, bps), printify, flat: false };
+  }
   const rule = flatRule(env, country);
   if (!rule) return { charged: printify, printify, flat: false };
   return { charged: flatShippingCents(rule, subtotal), printify, flat: true };

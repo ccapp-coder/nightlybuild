@@ -2,7 +2,7 @@
 import type { Env, NBProduct } from "./types";
 import { getCatalog, findProduct, findVariant } from "./printify";
 import { createCheckoutSession, verifyWebhook, retrieveSession, STORE_TAG, type CheckoutLine } from "./stripe";
-import { chargedShippingCents, flatRule, shipCountry, type ShipLine } from "./shipping";
+import { chargedShippingCents, flatRule, roundUpEnabled, shipCountry, type ShipLine } from "./shipping";
 import { fulfillOrder } from "./fulfillment";
 import { pickFeatured } from "./featured";
 
@@ -411,7 +411,7 @@ async function apiQuote(env: Env, request: Request, ctx: ExecutionContext): Prom
     const { lines, ship } = await resolveLines(env, payload?.items, ctx);
     const subtotal = lines.reduce((n, l) => n + l.unitAmount * l.quantity, 0);
     const { charged } = await chargedShippingCents(env, ship, country, subtotal);
-    const freeOver = flatRule(env, country)?.freeOver ?? null;
+    const freeOver = roundUpEnabled(env) ? null : (flatRule(env, country)?.freeOver ?? null);
     return json(
       { country, subtotal, shipping: charged, total: subtotal + charged, freeOver },
       200,

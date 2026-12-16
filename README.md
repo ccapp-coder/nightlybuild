@@ -185,3 +185,7 @@ first, $2.09 each extra.
 - The success and cart pages are `noindex`; `robots.txt` disallows `/cart`, `/success`, `/api/`.
 - No paid third-party services are used. Ask Dillon before switching to live Stripe keys,
   changing Printify order-approval behavior, or adding any paid service.
+
+### Break-even shipping (live since 2026-12-16)
+
+`SHIPPING_PRICING = "round_up"` in wrangler.toml: shoppers pay Printify's real shipping plus the 3% card fee, rounded up to the next whole dollar, in every country, with no free tier. Shipping never costs the store money. Examples (US): 1 hoodie $9 (cost $7.99), 1 tee $5 ($4.49), 1 mug $7 ($6.69), 1 tumbler $12 ($10.99), 2 hoodies $11 ($10.08). Remove the line to fall back to the flat rate or Printify's exact cost.

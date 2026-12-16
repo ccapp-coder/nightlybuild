@@ -19,6 +19,11 @@ export interface Env {
   US_FLAT_SHIPPING_CENTS?: string;
   /** US carts at or above this subtotal (cents) ship free. Only used with the flat rate. */
   US_FREE_SHIPPING_OVER_CENTS?: string;
+  /** "round_up" = charge Printify's real shipping plus the card fee on it, rounded up to
+   *  the next whole dollar, every country. Takes priority over the flat rate. */
+  SHIPPING_PRICING?: string;
+  /** Card fee added to shipping before rounding, in basis points (300 = 3%). Default 300. */
+  SHIPPING_FEE_BPS?: string;
 }
 
 // ---- Normalized catalog shapes (what the frontend consumes) ----
