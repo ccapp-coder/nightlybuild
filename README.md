@@ -292,6 +292,13 @@ five times per page and take the median.
 
 ---
 
+## Designs
+
+Every print is drawn in code in `designs/`: the system, the new designs, which originals
+to keep or retire, mockups, and the Printify launch steps are in `designs/README.md`.
+
+---
+
 ## Notes / decisions
 
 - **Prices are always recomputed server-side** at checkout from the live catalog. Client cart

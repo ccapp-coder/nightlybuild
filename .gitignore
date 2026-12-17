@@ -29,3 +29,6 @@ credentials/
 credentials.json
 *-token
 *.bak
+
+# Rendered print files (node designs/render.mjs)
+designs/out/
