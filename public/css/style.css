@@ -83,7 +83,8 @@ h3 { font-size: var(--step-1); }
 p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(var(--space-4), 4vw, var(--space-6)); }
-.section { padding: var(--space-9) 0; }
+/* Block padding only, so a ".container section" keeps the container's side padding. */
+.section { padding-block: var(--space-9); }
 .muted { color: var(--muted); }
 .eyebrow {
   color: var(--green);
@@ -395,7 +396,8 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .product { grid-template-columns: 1fr; }
+  /* minmax(0, ...) so the thumbnail strip scrolls inside the column instead of widening the page. */
+  .product { grid-template-columns: minmax(0, 1fr); }
   .gallery { position: static; }
 }
 @media (max-width: 640px) {
