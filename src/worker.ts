@@ -1,5 +1,6 @@
 // Nightly Build storefront Worker: static assets + /api/* (Printify + Stripe).
-import type { Env, NBProduct } from "./types.ts";
+import type { Catalog, Env, NBProduct } from "./types.ts";
+import { movedProduct } from "./redirects.ts";
 import { getCatalog, findProduct, findVariant } from "./printify.ts";
 import { createCheckoutSession, verifyWebhook, retrieveSession, STORE_TAG, type CheckoutLine } from "./stripe.ts";
 import { chargedShippingCents, flatRule, freeShippingOver, roundUpEnabled, shipCountry, type ShipLine } from "./shipping.ts";
@@ -90,13 +91,14 @@ async function serveProductPage(
   const handle = decodeURIComponent(pathname.slice("/p/".length)).replace(/\/+$/, "");
 
   let product: NBProduct | undefined;
+  let catalog: Catalog = { updatedAt: 0, products: [] };
   if (handle) {
     // A catalog fetch that fails must not turn a real product page into a 404:
     // that would deindex the whole store on one bad upstream response. Fall
     // through to the unmodified template instead: stale metadata beats a lie
     // about the page not existing.
     try {
-      const catalog = await getCatalog(env, false, ctx);
+      catalog = await getCatalog(env, false, ctx);
       product = findProduct(catalog, handle);
     } catch (err: any) {
       console.error("catalog lookup failed for", handle, err?.message ?? err);
@@ -105,7 +107,16 @@ async function serveProductPage(
     }
   }
 
-  if (!product) return notFoundPage(handle);
+  if (!product) {
+    // Hoodies that moved to new Printify products on 2026-12-16 (src/redirects.ts).
+    const moved = movedProduct(catalog, handle);
+    if (moved) {
+      const to = new URL(`/p/${encodeURIComponent(moved.handle)}`, url);
+      to.search = url.search;
+      return new Response(null, { status: 301, headers: { Location: to.toString(), "Cache-Control": "public, max-age=86400" } });
+    }
+    return notFoundPage(handle);
+  }
 
   const canonical = `${SITE_ORIGIN}/p/${encodeURIComponent(product.handle)}`;
   // The page shows the design name alone; the tab and search result keep the kind.
