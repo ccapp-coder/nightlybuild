@@ -104,9 +104,13 @@ export function darkFirst(a: NBColor, b: NBColor): number {
 async function fetchAllProducts(env: Env, shopId: string): Promise<any[]> {
   const all: any[] = [];
   let page = 1;
-  // Printify caps limit at 50; loop pages until we've read the last one.
+  // Printify caps limit at 50. Read pages until one comes back short: never stop at
+  // last_page. On 2026-12-17 Printify kept reporting total 288 / last_page 6 while the list
+  // held 372 products (84 new drafts first), and stopping at page 6 dropped 72 live
+  // products from the store. The cap only guards against a runaway loop.
+  const LIMIT = 50, MAX_PAGES = 100;
   for (;;) {
-    const url = `${PRINTIFY_API}/shops/${shopId}/products.json?limit=50&page=${page}`;
+    const url = `${PRINTIFY_API}/shops/${shopId}/products.json?limit=${LIMIT}&page=${page}`;
     const res = await fetch(url, {
       headers: {
         Authorization: `Bearer ${env.PRINTIFY_API_TOKEN}`,
@@ -120,8 +124,7 @@ async function fetchAllProducts(env: Env, shopId: string): Promise<any[]> {
     const json: any = await res.json();
     const data: any[] = json.data ?? [];
     all.push(...data);
-    const lastPage = json.last_page ?? page;
-    if (page >= lastPage || data.length === 0) break;
+    if (data.length < LIMIT || page >= MAX_PAGES) break;
     page += 1;
     if (page > 50) break; // hard safety cap
   }

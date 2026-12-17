@@ -73,7 +73,8 @@ async function allProducts() {
   for (let page = 1; ; page++) {
     const r = await api(`/shops/${SHOP}/products.json?limit=50&page=${page}`);
     out.push(...r.data);
-    if (page >= (r.last_page ?? 1)) return out;
+    // Never trust last_page: Printify's count lags behind new products (see src/printify.ts).
+    if (r.data.length < 50 || page >= 100) return out;
   }
 }
 
@@ -115,9 +116,12 @@ async function printAreas(template, type, d) {
       } else if (ph.position === "back" && type.hoodie && d.back) {
         const ink = inkOf(pa.placeholders.find((x) => x.position === "front"));
         placeholders.push({ position: "back", images: [{ id: await upload(`${d.slug}_back_${ink}.png`), x: 0.5, y: 0.5, scale: 1, angle: 0 }] });
-      } else if (ph.images?.length && ph.position !== "back") {
-        // Anything else the template prints (the hoodie's neck label) carries over as is.
-        placeholders.push({ position: ph.position, images: ph.images.map(({ id, x, y, scale, angle }) => ({ id, x, y, scale, angle })) });
+      } else if (ph.position !== "back") {
+        // Anything else the template prints carries over as is, but only real uploaded images:
+        // the hoodies' neck slot holds an empty Printify text layer (no src), which the API
+        // refuses to copy ("Provided images do not exist"), so it is left out.
+        const real = (ph.images ?? []).filter((im) => im.src);
+        if (real.length) placeholders.push({ position: ph.position, images: real.map(({ id, x, y, scale, angle }) => ({ id, x, y, scale, angle })) });
       }
     }
     areas.push({ variant_ids: pa.variant_ids, placeholders });

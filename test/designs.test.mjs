@@ -62,3 +62,22 @@ test("no em dashes in the design files", () => {
     assert.ok(!readFileSync(new URL(f, dir), "utf8").includes("\u2014"), f);
   }
 });
+
+test("the catalog reads every page even when Printify's last_page is stale", async () => {
+  // 120 products over 3 pages, while Printify claims 1 page (what happened on 2026-12-17).
+  const all = Array.from({ length: 120 }, (_, i) => raw(`p${i}`, `P${i} - Nightly Build T-Shirt`, [], ["Black"]));
+  const realFetch = globalThis.fetch;
+  const pages = [];
+  globalThis.fetch = async (url) => {
+    const page = Number(new URL(String(url)).searchParams.get("page"));
+    pages.push(page);
+    return new Response(JSON.stringify({ data: all.slice((page - 1) * 50, page * 50), last_page: 1, total: 50 }), { status: 200 });
+  };
+  try {
+    const env = { PRINTIFY_SHOP_ID: "1", PRINTIFY_API_TOKEN: "x", CATALOG_KV: { get: async () => null, put: async () => {} } };
+    assert.equal((await getCatalog(env, true)).products.length, 120);
+    assert.deepEqual(pages, [1, 2, 3]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
