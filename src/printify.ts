@@ -77,10 +77,28 @@ export function findVariant(product: NBProduct, variantId: number): NBVariant | 
 async function buildCatalog(env: Env): Promise<Catalog> {
   const shopId = env.PRINTIFY_SHOP_ID;
   const raw = await fetchAllProducts(env, shopId);
+  // A product tagged "draft" in Printify stays out of the store until the tag is removed,
+  // so new designs can be set up and checked in Printify first (designs/README.md).
   const products = raw
+    .filter((p) => !isDraft(p))
     .map(normalizeProduct)
     .filter((p): p is NBProduct => p !== null && p.variants.length > 0);
   return { updatedAt: Date.now(), products };
+}
+
+export function isDraft(p: any): boolean {
+  return Array.isArray(p?.tags) && p.tags.some((t: any) => String(t).trim().toLowerCase() === "draft");
+}
+
+// Dark garments lead (designs/README.md): the first colour is what a product page opens on,
+// and its front mockup is the card photo. Light colours keep Printify's order after these.
+const DARK_FIRST = ["black", "navy", "charcoal", "dark grey heather", "dark heather", "black heather"];
+export function darkFirst(a: NBColor, b: NBColor): number {
+  const rank = (c: NBColor) => {
+    const i = DARK_FIRST.indexOf(c.name.trim().toLowerCase());
+    return i === -1 ? DARK_FIRST.length : i;
+  };
+  return rank(a) - rank(b);
 }
 
 async function fetchAllProducts(env: Env, shopId: string): Promise<any[]> {
@@ -170,10 +188,14 @@ function normalizeProduct(p: any): NBProduct | null {
     }
   }
 
-  // Gallery: front/default images first, deduped by src.
+  colors.sort(darkFirst); // stable: equal ranks keep Printify's order
+
+  // Gallery: the lead colour's images first, then front/default images, deduped by src.
+  const lead = colors.length ? new Set(enabled.filter((v) => v.color === colors[0].name).map((v) => v.id)) : null;
+  const ofLead = (im: any) => (lead && (im.variant_ids ?? []).some((id: number) => lead.has(id)) ? 0 : 1);
   const gallery: string[] = [];
   const seenSrc = new Set<string>();
-  for (const im of [...images].sort(imageSort)) {
+  for (const im of [...images].sort((a, b) => ofLead(a) - ofLead(b) || imageSort(a, b))) {
     if (im.src && !seenSrc.has(im.src)) {
       seenSrc.add(im.src);
       gallery.push(im.src);
