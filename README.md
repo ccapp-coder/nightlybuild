@@ -152,8 +152,32 @@ applies it to the catalog on its way out of `getCatalog()`, so the product page,
 Featured, the cart quote, the Stripe line items (the order record of what was charged) and
 the Product schema all read the same number. The browser never sends a price: checkout
 re-prices every line from the catalog, and the cart replaces any stored price with the
-quoted one. A size Printify prices higher than the base size keeps that upcharge on top
-(2XL tee: $29 + $6 = $35). Nothing in Printify needs editing to change a price.
+quoted one. Nothing in Printify needs editing to change a price.
+
+### Size upcharges follow real cost
+
+"2XL should only increase if it costs more to make it" (Dillon, 2026-12-17). The catalog
+reads each variant's production cost from the Printify API (`cost` on every product
+variant; it stays server-side and never reaches the browser). The cheapest enabled size
+pays the table price. A size that costs more pays the table price plus the difference,
+rounded up to the next whole dollar. A size that costs the same pays the base price.
+Printify's own retail price no longer plays any part.
+
+Every product of a type has the same costs (read 2026-12-17, all 288 products):
+
+| Type | Size | Printify cost | Price before | Price now |
+|---|---|---|---|---|
+| Hoodie | S, M, L, XL | $23.55 | $57 | $57 |
+| Hoodie | 2XL | $25.80 (+$2.25) | $57 | **$60** |
+| Tee | S, M, L, XL | $11.77 | $29 | $29 |
+| Tee | 2XL | $14.38 (+$2.61) | $35 | **$32** |
+| Mug | 11oz | $6.44 | $19 | $19 |
+| Tumbler | 20oz (black, white) | $21.79 | $49 | $49 |
+
+Before, the 2XL tee carried Printify's +$6 retail upcharge and the 2XL hoodie carried none.
+The cached catalog moved to KV key `catalog:v3` (v3 variants carry cost). The first
+request after deploy serves the old `catalog:v2` copy, priced the old way, and builds v3 in
+the background; from then on every price follows cost.
 
 ### Shipping
 
@@ -161,8 +185,10 @@ quoted one. A size Printify prices higher than the base size keeps that upcharge
   3% card fee, rounded up to the next whole dollar.
 - **Free US shipping at $100** (`US_FREE_SHIPPING_OVER_CENTS = "10000"`): a US cart whose
   subtotal reaches $100.00 ships free and the store absorbs Printify's cost. $99.99 pays.
-  Other countries never ship free. Shown in the top bar of every page, in the cart (amount
-  to go and a progress bar) and under the price on product pages. The bar's text is static
+  Other countries never ship free. Shown in the top bar of every page, in the cart drawer and
+  on the cart page (amount to go and a progress bar, both drawn by one function,
+  `NB.paintFreeShipping` in `public/js/app.js`, from the server's quote) and under the
+  price on product pages. The bar's text is static
   HTML; `npm test` fails if it stops matching the config.
 
 Printify's US costs, from the store's own Printify quotes (2026-12-16):
@@ -184,30 +210,29 @@ through. "Extra margin" is what the 2026-12-16 price rise adds to the same cart.
 
 | Cart | Subtotal | Shipping we absorb | Extra margin from new prices | Net of the two | Printify base | Stripe fee | Profit | |
 |---|---|---|---|---|---|---|---|---|
+| 3 mugs + tumbler | $106.00 | $23.66 | $11.00 | -$12.66 | $41.11 | $3.37 | **$37.86** |  |
 | hoodie + tumbler | $106.00 | $18.98 | $5.50 | -$13.48 | $45.34 | $3.37 | **$38.31** |  |
-| 3 mugs + tumbler | $106.00 | $23.66 | $11.00 | -$12.66 | $39.28 | $3.37 | **$39.69** |  |
 | 2 tees + tumbler | $107.00 | $17.57 | $7.00 | -$10.57 | $45.33 | $3.40 | **$40.70** |  |
-| hoodie + tee + mug | $105.00 | $19.17 | $9.00 | -$10.17 | $41.15 | $3.34 | **$41.34** |  |
-| mug + 2 tumblers | $117.00 | $22.18 | $7.00 | -$15.18 | $49.41 | $3.69 | **$41.72** |  |
-| tee + 2 mugs + tumbler | $116.00 | $25.16 | $10.50 | -$14.66 | $45.22 | $3.66 | **$41.96** |  |
-| 3 tees + mug | $106.00 | $15.36 | $10.50 | -$4.86 | $41.14 | $3.37 | **$46.13** |  |
-| tee + 4 mugs | $105.00 | $20.15 | $14.50 | -$5.65 | $35.09 | $3.34 | **$46.42** |  |
-| hoodie + 3 mugs | $114.00 | $20.66 | $12.50 | -$8.16 | $41.04 | $3.61 | **$48.69** |  |
+| hoodie + tee + mug | $105.00 | $19.17 | $9.00 | -$10.17 | $41.76 | $3.34 | **$40.73** |  |
+| tee + 2 mugs + tumbler | $116.00 | $25.16 | $10.50 | -$14.66 | $46.44 | $3.66 | **$40.74** |  |
+| mug + 2 tumblers | $117.00 | $22.18 | $7.00 | -$15.18 | $50.02 | $3.69 | **$41.11** |  |
+| tee + 4 mugs | $105.00 | $20.15 | $14.50 | -$5.65 | $37.53 | $3.34 | **$43.98** |  |
+| 3 tees + mug | $106.00 | $15.36 | $10.50 | -$4.86 | $41.75 | $3.37 | **$45.52** |  |
+| hoodie + 3 mugs | $114.00 | $20.66 | $12.50 | -$8.16 | $42.87 | $3.61 | **$46.86** |  |
+| 2 tees + 3 mugs | $115.00 | $19.25 | $14.00 | -$5.25 | $42.86 | $3.64 | **$49.25** |  |
 | hoodie + 2 tees | $115.00 | $14.57 | $8.50 | -$6.07 | $47.09 | $3.64 | **$49.70** |  |
-| 2 tees + 3 mugs | $115.00 | $19.25 | $14.00 | -$5.25 | $41.03 | $3.64 | **$51.08** |  |
+| 6 mugs | $114.00 | $21.64 | $18.00 | -$3.64 | $38.64 | $3.61 | **$50.11** |  |
 | 2 hoodies | $114.00 | $10.08 | $7.00 | -$3.08 | $47.10 | $3.61 | **$53.21** |  |
-| 6 mugs | $114.00 | $21.64 | $18.00 | -$3.64 | $34.98 | $3.61 | **$53.77** |  |
 | 4 tees | $116.00 | $10.76 | $10.00 | -$0.76 | $47.08 | $3.66 | **$54.50** |  |
 
-**No cart goes below $20 profit.** The worst is hoodie + tumbler at $38.31. In every cart
+**No cart goes below $20 profit.** The worst is 3 mugs + tumbler at $37.86. In every cart
 here the free shipping costs more than the price rise earns (the "Net" column), so free
 shipping is paid for out of the old margin, not by the new prices.
 
-Base costs used: hoodie $23.55 (S to XL; 2XL is $25.80, which takes $2.25 off any cart
-with a 2XL hoodie), tee $11.77, mug $5.83, tumbler $21.79. The hoodie number is
-confirmed. Tee, mug and tumbler come from Printify catalog listings and a directory
-dated 2026-11-30, with the higher figure taken where they differed. Confirm them in
-the Printify product creator. Shipping is the store's own Printify quote. Printify's
+Base costs are the Printify API's own (2026-12-17): hoodie $23.55, tee $11.77, mug $6.44,
+tumbler $21.79, all at the base size. A 2XL in the cart costs more to make and is priced up
+by more than that (rounded up), so it never makes a cart worse than this table.
+Shipping is the store's own Printify quote. Printify's
 public rate pages list these as Economy rates and show Standard a little higher
 (hoodie $8.79, tee $4.95, mug $7.29), and orders go out as `shipping_method: 1`
 (standard), so check one real order's shipping charge against this table.

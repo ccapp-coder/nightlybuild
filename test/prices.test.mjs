@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import worker from "../src/worker.ts";
-import { parsePriceTable, priceProduct } from "../src/pricing.ts";
+import { parsePriceTable, priceProduct, upToDollar } from "../src/pricing.ts";
 
 /** [vars] from wrangler.toml, so these tests check the config that actually ships. */
 function tomlVars() {
@@ -17,8 +17,8 @@ function tomlVars() {
 }
 const VARS = tomlVars();
 
-function variant(id, size, price, color = "Black") {
-  return { id, color, colorHex: "#000", size, price, is_enabled: true, image: null };
+function variant(id, size, price, color = "Black", cost) {
+  return { id, color, colorHex: "#000", size, price, ...(cost ? { cost } : {}), is_enabled: true, image: null };
 }
 function product(id, productType, bp, pp, variants) {
   const prices = variants.map((v) => v.price);
@@ -29,12 +29,13 @@ function product(id, productType, bp, pp, variants) {
     images: [], variants, blueprint_id: bp, print_provider_id: pp,
   };
 }
-// Printify's retail prices as they were on 2026-12-16 (what the store used to charge).
+// Printify's retail prices as they were on 2026-12-16 (what the store used to charge), and
+// the real production costs read from the Printify API on 2026-12-17.
 const RAW = [
-  product("hoodie", "Hoodie", 1, 10, [variant(101, "S", 5350), variant(102, "XL", 5350), variant(103, "2XL", 5350)]),
-  product("tee", "Tee", 2, 20, [variant(201, "S", 2650), variant(202, "XL", 2650), variant(203, "2XL", 3250)]),
-  product("mug", "Mug", 3, 30, [variant(301, "11oz", 1600, "")]),
-  product("tumbler", "Tumbler", 4, 40, [variant(401, "20oz", 4700), variant(402, "20oz", 4700, "White")]),
+  product("hoodie", "Hoodie", 1, 10, [variant(101, "S", 5350, "Black", 2355), variant(102, "XL", 5350, "Black", 2355), variant(103, "2XL", 5350, "Black", 2580)]),
+  product("tee", "Tee", 2, 20, [variant(201, "S", 2650, "Black", 1177), variant(202, "XL", 2650, "Black", 1177), variant(203, "2XL", 3250, "Black", 1438)]),
+  product("mug", "Mug", 3, 30, [variant(301, "11oz", 1600, "", 644)]),
+  product("tumbler", "Tumbler", 4, 40, [variant(401, "20oz", 4700, "Black", 2179), variant(402, "20oz", 4700, "White", 2179)]),
 ];
 function profile(ids, first, extra, countries) {
   return { variant_ids: ids, first_item: { cost: first, currency: "USD" }, additional_items: { cost: extra, currency: "USD" }, countries };
@@ -48,7 +49,7 @@ const SHIP = {
 };
 
 function makeEnv(overrides = {}) {
-  const kv = new Map(Object.entries({ "catalog:v2": { updatedAt: Date.now(), products: RAW }, ...SHIP }));
+  const kv = new Map(Object.entries({ "catalog:v3": { updatedAt: Date.now(), products: RAW }, ...SHIP }));
   return {
     ...VARS,
     STRIPE_SECRET_KEY: "sk_test_dummy",
@@ -102,18 +103,59 @@ test("wrangler.toml sets the new prices by type, and free US shipping at $100", 
   assert.equal(VARS.SHIPPING_PRICING, "round_up");
 });
 
-test("the price table keeps a size upcharge and ignores junk", () => {
+test("the price table ignores junk", () => {
   assert.deepEqual(parsePriceTable("hoodie=5700, Tee = 2900,Mug=abc,Nope=1,Tumbler=-5"), { Hoodie: 5700, Tee: 2900 });
-  const tee = priceProduct(RAW[1], { Tee: 2900 });
-  assert.deepEqual(tee.variants.map((v) => v.price), [2900, 2900, 3500]);
-  assert.equal(tee.priceMin, 2900);
-  assert.equal(tee.priceMax, 3500);
   assert.equal(priceProduct(RAW[1], {}), RAW[1], "a type not in the table keeps Printify's price");
+});
+
+// ---- size upcharges follow real cost ----
+
+test("a bigger size pays only what it costs extra to make, rounded up to a whole dollar", () => {
+  const hoodie = priceProduct(RAW[0], { Hoodie: 5700 });
+  assert.deepEqual(hoodie.variants.map((v) => [v.size, v.price]), [["S", 5700], ["XL", 5700], ["2XL", 6000]]);
+  assert.equal(hoodie.priceMin, 5700);
+  assert.equal(hoodie.priceMax, 6000);
+  const tee = priceProduct(RAW[1], { Tee: 2900 });
+  assert.deepEqual(tee.variants.map((v) => v.price), [2900, 2900, 3200], "not Printify's +$6");
+});
+
+test("rounding: same cost pays the base, a cent more rounds up, a whole dollar stays", () => {
+  assert.deepEqual([0, -50, 1, 99, 100, 101, 225, 261, 300].map(upToDollar), [0, 0, 100, 100, 100, 200, 300, 300, 300]);
+  const p = product("x", "Tee", 9, 90, [
+    variant(1, "S", 1000, "Black", 1000), variant(2, "M", 1000, "Black", 1000),
+    variant(3, "L", 1000, "Black", 1001), variant(4, "XL", 9999, "Black", 1200), variant(5, "2XL", 1000, "Black", 1201),
+  ]);
+  assert.deepEqual(priceProduct(p, { Tee: 2900 }).variants.map((v) => v.price), [2900, 2900, 3000, 3100, 3200],
+    "Printify's retail price plays no part once costs are known");
+});
+
+test("the base is the cheapest enabled size, not a disabled one", () => {
+  const p = product("y", "Hoodie", 9, 90, [variant(1, "XS", 5000, "Black", 2000), variant(2, "S", 5350, "Black", 2355), variant(3, "2XL", 5350, "Black", 2580)]);
+  p.variants[0].is_enabled = false;
+  assert.deepEqual(priceProduct(p, { Hoodie: 5700 }).variants.slice(1).map((v) => v.price), [5700, 6000]);
+});
+
+test("a catalog cached before costs were read prices exactly as before", () => {
+  const strip = (p) => ({ ...p, variants: p.variants.map(({ cost, ...v }) => v) });
+  assert.deepEqual(priceProduct(strip(RAW[1]), { Tee: 2900 }).variants.map((v) => v.price), [2900, 2900, 3500]);
+  assert.deepEqual(priceProduct(strip(RAW[0]), { Hoodie: 5700 }).variants.map((v) => v.price), [5700, 5700, 5700]);
+});
+
+test("production cost never reaches the browser", async () => {
+  const env = makeEnv();
+  const bodies = [
+    (await call(env, "/api/catalog")).body,
+    (await call(env, "/api/featured")).body,
+    (await call(env, "/api/product?handle=hoodie")).body,
+  ];
+  for (const b of bodies) assert.ok(!/"cost"/.test(JSON.stringify(b)), JSON.stringify(b).slice(0, 200));
 });
 
 // ---- every price shown equals the price charged ----
 
-const EXPECTED = { 101: 5700, 102: 5700, 103: 5700, 201: 2900, 202: 2900, 203: 3500, 301: 1900, 401: 4900, 402: 4900 };
+// 2XL pays only what it costs extra to make, rounded up to a whole dollar: hoodie +$2.25 -> +$3,
+// tee +$2.61 -> +$3.
+const EXPECTED = { 101: 5700, 102: 5700, 103: 6000, 201: 2900, 202: 2900, 203: 3200, 301: 1900, 401: 4900, 402: 4900 };
 
 test("product page, cards, featured, quote and Stripe all use the same price", async () => {
   const env = makeEnv();
@@ -210,4 +252,17 @@ test("every page's top bar matches US_FREE_SHIPPING_OVER_CENTS", () => {
     assert.ok(bar, `${page}.html has the bar`);
     assert.equal(bar[1], `Free US shipping over ${dollars}`, page);
   }
+});
+
+test("right after deploy, the old cached catalog is served at once and rebuilt in the background", async () => {
+  const strip = (p) => ({ ...p, variants: p.variants.map(({ cost, ...v }) => v) });
+  const env = makeEnv();
+  await env.CATALOG_KV.put("catalog:v3", "null");
+  await env.CATALOG_KV.put("catalog:v2", JSON.stringify({ updatedAt: Date.now(), products: RAW.map(strip) }));
+  const pending = [];
+  const res = await worker.fetch(new Request("https://nightlybuild.test/api/product?handle=tee"), env, { waitUntil: (p) => pending.push(p) });
+  const prices = (await res.json()).product.variants.map((v) => v.price);
+  assert.deepEqual(prices, [2900, 2900, 3500], "the v2 copy has no costs, so it prices as before");
+  assert.equal(pending.length, 1, "a v3 rebuild was started in the background");
+  await Promise.allSettled(pending);
 });

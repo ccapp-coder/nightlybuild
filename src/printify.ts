@@ -3,9 +3,12 @@ import type { Env, Catalog, NBProduct, NBVariant, NBColor } from "./types.ts";
 import { parsePriceTable, priceCatalog } from "./pricing.ts";
 
 const PRINTIFY_API = "https://api.printify.com/v1";
+// v3: variants carry Printify's production cost (size upcharges follow it).
 // v2: products carry a display title and a kind. v1 entries simply expire.
-const CACHE_KEY = "catalog:v2";
-const LOCK_KEY = "catalog:v2:lock";
+const CACHE_KEY = "catalog:v3";
+const LOCK_KEY = "catalog:v3:lock";
+/** Read once after a deploy, so the first visitor doesn't wait on a full rebuild. */
+const LEGACY_KEY = "catalog:v2";
 /** After this the catalog is served stale while a fresh copy is built in the background. */
 const FRESH_MS = 10 * 60 * 1000;
 /** KV keeps a copy this long, so a visitor almost never waits on a full Printify rebuild. */
@@ -35,6 +38,15 @@ async function getRawCatalog(env: Env, refresh: boolean, ctx?: ExecutionContext)
         ctx.waitUntil(revalidate(env).catch((err) => console.error("catalog refresh failed:", err?.message ?? err)));
       }
       return cached;
+    }
+    // Right after the v3 deploy only: serve the v2 copy (no costs, so it prices exactly as
+    // before) and build v3 in the background. Without ctx there is no background, so build now.
+    if (ctx) {
+      const legacy = await env.CATALOG_KV.get<Catalog>(LEGACY_KEY, "json");
+      if (legacy) {
+        ctx.waitUntil(revalidate(env).catch((err) => console.error("catalog refresh failed:", err?.message ?? err)));
+        return legacy;
+      }
     }
   }
   return rebuild(env);
@@ -129,6 +141,7 @@ function normalizeProduct(p: any): NBProduct | null {
       colorHex,
       size,
       price: typeof v.price === "number" ? v.price : Number(v.price) || 0,
+      ...(Number.isFinite(Number(v.cost)) && Number(v.cost) > 0 ? { cost: Number(v.cost) } : {}),
       is_enabled: Boolean(v.is_enabled),
       image: imageForVariant(v.id),
     };

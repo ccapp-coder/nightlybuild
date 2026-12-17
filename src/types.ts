@@ -37,6 +37,8 @@ export interface NBVariant {
   colorHex: string | null;
   size: string;
   price: number; // cents
+  /** Printify production cost, cents. Server-side only: never sent to the browser. */
+  cost?: number;
   is_enabled: boolean;
   image: string | null; // mockup keyed to this variant, if any
 }
