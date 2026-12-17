@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import worker from "../src/worker.ts";
 import { slugify } from "../src/printify.ts";
-import { HOODIE_MOVES_2026_12_16 as MOVES, movedProductId } from "../src/redirects.ts";
+import { HOODIE_MOVES_2026_12_16 as MOVES, RETIRED_HOODIES_2026_12_17 as RETIRED, movedProductId } from "../src/redirects.ts";
 
 const MAP_FILE = readFileSync(new URL("../data/hoodie-id-map-2026-12-16.txt", import.meta.url), "utf8");
 const FILE_PAIRS = [...MAP_FILE.matchAll(/^([0-9a-f]{24}) -> ([0-9a-f]{24})/gm)].map((m) => [m[1], m[2]]);
@@ -110,4 +110,47 @@ test("a live product is served, never redirected, even if its slug ends in hex",
 test("a move whose new product is gone gets the not-found page, not a redirect loop", async () => {
   const env = makeEnv(CATALOG.filter((p) => p.id !== "6b22b6c0d9a92548310912f5"));
   await expectNotFound("/p/6a64b7f5fa6c2bfd160864e8", env);
+});
+
+// 2026-12-17: 48 original designs were hidden. Their hoodies were redirect targets, so an old
+// link to one of them goes on to the closest live design.
+const HIDDEN = new Set(RETIRED.map(([h]) => h));
+const STAND_IN = new Map(RETIRED);
+function afterHiding() {
+  const live = CATALOG.filter((p) => !HIDDEN.has(p.id));
+  for (const id of new Set(STAND_IN.values())) if (!live.some((p) => p.id === id)) live.push(product(id, titleOf(id)));
+  return live;
+}
+
+test("the stand-in table covers every hidden redirect target, once, and never chains", () => {
+  const targets = new Set(MOVES.map(([, n]) => n));
+  assert.equal(RETIRED.length, 48);
+  assert.equal(HIDDEN.size, 48, "each hidden hoodie has one stand-in");
+  for (const [hidden, live] of RETIRED) {
+    assert.ok(targets.has(hidden), `${hidden} is a redirect target`);
+    assert.ok(!HIDDEN.has(live), `${live} stands in, so it must not be hidden too`);
+  }
+});
+
+test("with the 48 hidden, every one of the 72 old hoodie links still lands on a live page", async () => {
+  const products = afterHiding();
+  const env = makeEnv(products);
+  for (const [oldId, newId] of MOVES) {
+    const want = HIDDEN.has(newId) ? STAND_IN.get(newId) : newId;
+    const res = await get(`/p/${oldId}`, env);
+    assert.equal(res.status, 301, oldId);
+    assert.equal(res.headers.get("location"), `https://nightlybuild.courtrightco.com/p/${products.find((p) => p.id === want).handle}`, oldId);
+  }
+});
+
+test("a hidden design that comes back gets its own old links again", async () => {
+  // PUSHED TO PROD ON A FRIDAY is hidden; with its hoodie back in the catalog, its link goes home.
+  const env = makeEnv([...afterHiding(), product("6b22c2df8a0798423404d311", titleOf("6b22c2df8a0798423404d311"))]);
+  const res = await get("/p/6a465ef31b973c4d59037280", env);
+  assert.equal(res.headers.get("location"), `https://nightlybuild.courtrightco.com/p/${handleOf("6b22c2df8a0798423404d311")}`);
+});
+
+test("a hidden design whose stand-in is gone too gets the not-found page", async () => {
+  const stand = STAND_IN.get("6b22c2df8a0798423404d311");
+  await expectNotFound("/p/6a465ef31b973c4d59037280", makeEnv(afterHiding().filter((p) => p.id !== stand)));
 });

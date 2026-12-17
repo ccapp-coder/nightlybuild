@@ -84,6 +84,63 @@ export const HOODIE_MOVES_2026_12_16: ReadonlyArray<readonly [string, string]> =
   ["6a447d7ba03f30df7e085c85", "6b22d9f915cf6ec2c6065e56"],
 ];
 
+// On 2026-12-17, 48 original designs were hidden (tagged "draft" in Printify; see
+// designs/README.md), and the hoodie of every one of them was a target above. An old link
+// whose new hoodie is hidden goes on to the closest live design instead: hidden hoodie id,
+// then the live hoodie that stands in for it. If a hidden design comes back, its own page
+// wins again (movedProduct tries the direct target first), so nothing here needs undoing.
+export const RETIRED_HOODIES_2026_12_17: ReadonlyArray<readonly [string, string]> = [
+  ["6b22d0c350244c17b40e5ffe", "6b22d2178a0798423404e805"], // BETTING ON MYSELF -> rm -rf doubts
+  ["6b22d91836c011647e07fce7", "6b22c62ddfdd47df6e032042"], // BOOTSTRAPPED & CAFFEINATED -> TURNING COFFEE INTO COMMITS
+  ["6b22cbe28a0798423404dfd0", "6b22d4b636c011647e07f7e6"], // BUILD IN PUBLIC -> BUILDING IN PUBLIC PANICKING IN PRIVATE
+  ["6b22d525086ac3b325030140", "6b22c33a7a91e7ddc7050568"], // CASH FLOW IS MY LOVE LANGUAGE -> MY GROWTH STRATEGY: HOPE AND GOOD UX
+  ["6b22cb71bd1afe2879024e29", "6b2409dd6afbee24f20eb008"], // COMMIT TO THE DREAM -> GIT COMMIT -M "ONE MORE THING"
+  ["6b22c9afe0aa93922a0f9f15", "6b22cb028a0798423404de20"], // COMPILING SOMETHING GREAT -> GREEN BUILD, GOOD NIGHT
+  ["6b22bb6dbd1afe2879023e50", "6b22d6e613357c2d5d08cdd3"], // COMPOUNDING QUIETLY -> OVERNIGHT SUCCESS SEVERAL YEARS RUNNING
+  ["6b22d677349298a656095b7f", "6b22c5bebd1afe2879024777"], // CUSTOMER NUMBER ONE IS ME -> CEO, CTO, AND HEAD OF REFILLING THE PRINTER
+  ["6b22ca218a0798423404dce4", "6b22d3655608fdda840a0a90"], // DEPLOYED PAST MIDNIGHT -> DEPLOY ON FRIDAY I DARE YOU
+  ["6b22d2f630907bdde60281aa", "6b22d3d6924f4dc538013dcf"], // DONE IS A FEATURE -> SHIPPED BEATS PERFECT
+  ["6b22c245bd1afe28790243a9", "6b22d1a48a0798423404e73b"], // EVERY BUG IS AN UNDOCUMENTED FEATURE OF THE NIGHT -> IT'S NOT A BUG IT'S UNSCOPED
+  ["6b22d0548a0798423404e55c", "6b22c5bebd1afe2879024777"], // EVERY HAT, ONE HEAD -> CEO, CTO, AND HEAD OF REFILLING THE PRINTER
+  ["6b22cfe3dfdd47df6e032b19", "6b22c5bebd1afe2879024777"], // FOUNDER MODE: ON -> CEO, CTO, AND HEAD OF REFILLING THE PRINTER
+  ["6b22ccc22921bd49e40c228a", "6b22bbfbd9a9254831091925"], // FUELED BY NIGHT -> THE 11PM CLUB
+  ["6b22beb3d224fb958d0824cc", "6b22d9f915cf6ec2c6065e56"], // GAINS COMPILE OVERNIGHT -> BUILT WHILE YOU SLEPT
+  ["6b22c1d0afd7b37694012b85", "6b24096de5e172d7b60768c3"], // I AUTOMATED MY JOB TO UNLOCK MORE JOBS -> DAY JOB 9 TO 5, FAVORITE JOB 9 TO 1
+  ["6b22cda2cde8127a7608bfa3", "6b24091fcaf97f21e40bc163"], // IT'S ON -> >_ THE PROMPT
+  ["6b22bc843e219814e7020fe8", "6b22b6c0d9a92548310912f5"], // LATE SHIFT ON MYSELF -> SHOWED UP FOR MYSELF AGAIN
+  ["6b22cf74e0aa93922a0fa6f6", "6b22c8602921bd49e40c1cfa"], // MIDNIGHT MEETINGS -> MY DAILY STANDUP IS GETTING OUT OF BED
+  ["6b22c7804994c02331087cf9", "6b240978e4c4a880de07179c"], // MY BOSS IS MY BACKLOG -> > FAVORITE_JOB: THIS
+  ["6b22bfddd224fb958d08262f", "6b22c7eeafd7b376940131f7"], // MY FIVE-YEAR PLAN IS TONIGHT'S TO-DO LIST -> WORK-LIFE BALANCE IS ON THE ROADMAP (Q4, PROBABLY)
+  ["6b22bd9c850df4311d0401a8", "6b22b6c0d9a92548310912f5"], // ONE PERCENT, NIGHTLY -> SHOWED UP FOR MYSELF AGAIN
+  ["6b22b86686a02291fa005236", "6b22c41c098f0df1fb04e51f"], // PAGES BEFORE PILLOWS -> I READ THE DOCS SO YOU DON'T HAVE TO
+  ["6b22cd312921bd49e40c2328", "6b22d2858a0798423404e939"], // PEACEFULLY GRINDING -> while(alive){ build(); }
+  ["6b22ba1fd73104680b014306", "6b22b6c0d9a92548310912f5"], // POURING INTO MY OWN CUP -> SHOWED UP FOR MYSELF AGAIN
+  ["6b22d8383715fb3e4a05b140", "6b22d2178a0798423404e805"], // PRE-REVENUE POST-DOUBT -> rm -rf doubts
+  ["6b22c4da7add2fea940c5a6c", "6b22c33a7a91e7ddc7050568"], // PRODUCT-MARKET FIT IS OUT THERE SOMEWHERE -> MY GROWTH STRATEGY: HOPE AND GOOD UX
+  ["6b22d987086ac3b32503055b", "6b22d6e613357c2d5d08cdd3"], // PROFITABLE EVENTUALLY -> OVERNIGHT SUCCESS SEVERAL YEARS RUNNING
+  ["6b22c2df8a0798423404d311", "6b22d3655608fdda840a0a90"], // PUSHED TO PROD ON A FRIDAY, LIVING ON THE EDGE -> DEPLOY ON FRIDAY I DARE YOU
+  ["6b22d75720492c39740a174a", "6b24096de5e172d7b60768c3"], // QUIT THE JOB KEPT THE HOURS -> DAY JOB 9 TO 5, FAVORITE JOB 9 TO 1
+  ["6b22baaaa9b9f2cfcf0eeced", "6b22d3d6924f4dc538013dcf"], // RECEIPTS, NOT RESOLUTIONS -> SHIPPED BEATS PERFECT
+  ["6b22d8a636c011647e07fc91", "6b22c15c559fc8202800d06f"], // REVENUE IS A PERSONALITY TRAIT -> DARK MODE ISN'T A THEME, IT'S A PERSONALITY
+  ["6b22d60513357c2d5d08ccd6", "6b22d4b636c011647e07f7e6"], // RUNWAY ANXIETY PREMIUM EDITION -> BUILDING IN PUBLIC PANICKING IN PRIVATE
+  ["6b22c3c0cde8127a7608b502", "6b22c0e6098f0df1fb04e1ed"], // RUNWAY: TECHNICALLY STILL A RUNWAY -> TERROR-DRIVEN DEVELOPMENT
+  ["6b22d4450a7479b1ab0a4107", "6b22d3d6924f4dc538013dcf"], // SHIP FIRST PRETTY LATER -> SHIPPED BEATS PERFECT
+  ["6b22c071098f0df1fb04e186", "6b22c7eeafd7b376940131f7"], // SHIP NOW, SLEEP IN Q4 -> WORK-LIFE BALANCE IS ON THE ROADMAP (Q4, PROBABLY)
+  ["6b22d1346fe67e7af80ff83a", "6b22d9f915cf6ec2c6065e56"], // SHIPPING WHILE YOU'RE SLEEPING -> BUILT WHILE YOU SLEPT
+  ["6b22d7c66d7d9d1f7c0bead8", "6b22c69eafd7b37694013091"], // SLEEP IS A ROADMAP ITEM -> SLEEP IS JUST OFFLINE MODE
+  ["6b22b953850df4311d03fcc4", "6b22d6e613357c2d5d08cdd3"], // SLOW LANE, RIGHT DIRECTION -> OVERNIGHT SUCCESS SEVERAL YEARS RUNNING
+  ["6b22cf03ee74c426240db7a7", "6b240961e5e172d7b60768b1"], // SOLO, NOT ALONE -> ONE WINDOW STILL ON
+  ["6b22c940098f0df1fb04ea98", "6b24098e6afbee24f20eaf85"], // STARS ALIGNED, TESTS GREEN -> ALL TESTS PASSING
+  ["6b22ce94e0aa93922a0fa5d0", "6b24091fcaf97f21e40bc163"], // STARTED FROM A BLANK FILE -> >_ THE PROMPT
+  ["6b22ca91d224fb958d083068", "6b22d2858a0798423404e939"], // STILL STANDING, STILL BUILDING -> while(alive){ build(); }
+  ["6b22cc517add2fea940c6277", "6b22be264994c023310873ce"], // THE DREAM RUNS NIGHTLY -> SMALL HOURS, BIG PLANS
+  ["6b22c54c2921bd49e40c1a35", "6b22c8602921bd49e40c1cfa"], // THE ONLY ON-TIME MEETING WAS WITH MYSELF -> MY DAILY STANDUP IS GETTING OUT OF BED
+  ["6b22d5973735c96bd002a973", "6b22c8602921bd49e40c1cfa"], // THE STANDUP IS ME TALKING TO MYSELF -> MY DAILY STANDUP IS GETTING OUT OF BED
+  ["6b22ce23d224fb958d08341b", "6b22c5bebd1afe2879024777"], // WEARING THE COMPANY -> CEO, CTO, AND HEAD OF REFILLING THE PRINTER
+  ["6b22bd0cd73104680b0145a1", "6b240961e5e172d7b60768b1"], // WHILE THE CITY SLEEPS -> ONE WINDOW STILL ON
+];
+const STAND_IN = new Map<string, string>(RETIRED_HOODIES_2026_12_17);
+
 const BY_OLD_ID = new Map<string, string>(HOODIE_MOVES_2026_12_16);
 const BY_OLD_SUFFIX = new Map<string, string>(HOODIE_MOVES_2026_12_16.map(([o, n]) => [o.slice(-6), n]));
 
@@ -99,9 +156,12 @@ export function movedProductId(handle: string): string | null {
 /**
  * Where an old link now lives, or null. Only called once the handle matched no current
  * product, so a live product's own handle is never redirected. A move whose new product
- * is not in the catalog (deleted, unpublished) gets null, and so the not-found page.
+ * is not in the catalog goes to the stand-in for that design, if it has one and that is
+ * live; otherwise null, and so the not-found page.
  */
 export function movedProduct(catalog: { products: NBProduct[] }, handle: string): NBProduct | null {
   const id = movedProductId(handle);
-  return (id && catalog.products.find((p) => p.id === id)) || null;
+  if (!id) return null;
+  const find = (x: string | undefined) => (x && catalog.products.find((p) => p.id === x)) || null;
+  return find(id) ?? find(STAND_IN.get(id));
 }
