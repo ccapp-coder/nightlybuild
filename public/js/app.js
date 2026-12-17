@@ -154,13 +154,6 @@
       }),
     }).then(function (q) { reprice(q.lines); return q; });
   }
-  var repricedOnce = false;
-  function refreshPrices() {
-    if (repricedOnce || !items.length) return;
-    repricedOnce = true;
-    quote().catch(function () {});
-  }
-
   function checkout(btn) {
     if (!items.length) return;
     if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = "Building your checkout…"; }
@@ -181,6 +174,35 @@
         toast(err && err.body && err.body.error === "no_shipping" ? "We can't ship that cart to that country yet." : "Checkout hiccup. Try again.", true);
         console.error(err);
       });
+  }
+
+  // ---------- free shipping progress (drawer and /cart page) ----------
+  // One function decides what the free-shipping box says, from the server's quote, so the
+  // drawer and the cart page can never disagree. freeOver is null for carts that can't ship
+  // free (every country but the US), and then the box stays hidden.
+  function freeShipping(q) {
+    if (!q || q.freeOver == null || !(q.freeOver > 0)) return null;
+    var gap = q.freeOver - q.subtotal;
+    return {
+      free: gap <= 0,
+      gap: Math.max(0, gap),
+      ratio: Math.max(0, Math.min(1, q.subtotal / q.freeOver)),
+      note: gap > 0 ? "Add " + money(gap) + " more for free US shipping." : "You've got free US shipping.",
+    };
+  }
+  var FREE_SHIP_BOX =
+    '<div class="free-ship" data-free hidden>' +
+      '<p class="free-ship-note" data-free-note aria-live="polite"></p>' +
+      '<div class="free-ship-track" aria-hidden="true"><span class="free-ship-fill" data-free-fill></span></div>' +
+    "</div>";
+  function paintFreeShipping(box, q) {
+    if (!box) return;
+    var f = freeShipping(q);
+    box.hidden = !f;
+    if (!f) return;
+    box.querySelector("[data-free-note]").textContent = f.note;
+    box.querySelector("[data-free-fill]").style.transform = "scaleX(" + f.ratio + ")";
+    box.classList.toggle("is-free", f.free);
   }
 
   // ---------- ship-to country (drives the shipping quote + what Stripe allows) ----------
@@ -257,9 +279,29 @@
     body.innerHTML = items.map(lineHtml).join("");
     foot.innerHTML =
       '<div class="subtotal-row"><span class="muted">Subtotal</span><span class="price">' + money(subtotal()) + "</span></div>" +
+      FREE_SHIP_BOX +
       '<p class="ship-microcopy">Shipped while you slept. Shipping &amp; tax calculated in your cart.</p>' +
       '<a class="btn btn-primary btn-block" href="/cart">Review cart &amp; checkout</a>';
     wireLineControls(body);
+    drawerQuote();
+  }
+
+  // The drawer asks the server for the same quote the cart page uses. Until it answers, the
+  // box keeps the last answer for this exact cart (no flicker on re-render), never a guess.
+  var drawerQuoteSeq = 0, lastQuote = null, lastQuoteCart = "";
+  function cartSignature() {
+    return (shipCountry() || "US") + "|" + items.map(function (i) { return keyOf(i) + "x" + i.qty; }).join(",");
+  }
+  function drawerQuote() {
+    var box = drawerEl.querySelector("[data-free]");
+    var sig = cartSignature();
+    if (lastQuote && lastQuoteCart === sig) paintFreeShipping(box, lastQuote);
+    var seq = ++drawerQuoteSeq;
+    quote().then(function (q) {
+      lastQuote = q; lastQuoteCart = cartSignature();
+      if (seq !== drawerQuoteSeq) return;
+      paintFreeShipping(drawerEl.querySelector("[data-free]"), q);
+    }).catch(function () {});
   }
 
   function lineHtml(i) {
@@ -299,7 +341,6 @@
   function openDrawer() {
     ensureChrome();
     renderDrawer();
-    refreshPrices();
     backdropEl.hidden = false;
     requestAnimationFrame(function () {
       backdropEl.classList.add("open");
@@ -339,6 +380,9 @@
     el: el,
     api: api,
     getCatalog: getCatalog,
+    freeShipping: freeShipping,
+    freeShipBox: FREE_SHIP_BOX,
+    paintFreeShipping: paintFreeShipping,
     cart: {
       items: function () { return items.slice(); },
       count: count,

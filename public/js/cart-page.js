@@ -27,10 +27,7 @@
         "</select>" +
         '<div class="subtotal-row"><span class="muted">Subtotal</span><span class="price">' + money(NB.cart.subtotal()) + "</span></div>" +
         '<div class="subtotal-row"><span class="muted">Shipping</span><span class="price" data-shipping>…</span></div>' +
-        '<div class="free-ship" data-free hidden>' +
-          '<p class="free-ship-note" data-free-note></p>' +
-          '<div class="free-ship-track" aria-hidden="true"><span class="free-ship-fill" data-free-fill></span></div>' +
-        "</div>" +
+        NB.freeShipBox +
         '<div class="subtotal-row"><span class="muted">Tax</span><span class="muted">At checkout</span></div>' +
         '<div class="subtotal-row"><span>Total</span><span class="price" data-total>…</span></div>' +
         '<button class="btn btn-primary btn-block" data-checkout style="margin-top:12px">Checkout</button>' +
@@ -68,20 +65,8 @@
       .then(function (q) {
         if (seq !== quoteSeq) return;
         shipEl.textContent = q.shipping === 0 ? "Free" : money(q.shipping);
-        var box = root.querySelector("[data-free]");
-        if (box) {
-          // Only US carts have a threshold (freeOver is null elsewhere).
-          var on = q.freeOver != null;
-          box.hidden = !on;
-          if (on) {
-            var gap = q.freeOver - q.subtotal;
-            box.querySelector("[data-free-note]").textContent = gap > 0
-              ? "Add " + money(gap) + " more for free US shipping."
-              : "You've got free US shipping.";
-            box.querySelector("[data-free-fill]").style.transform = "scaleX(" + Math.min(1, q.subtotal / q.freeOver) + ")";
-            box.classList.toggle("is-free", gap <= 0);
-          }
-        }
+        // Same function as the drawer (NB.paintFreeShipping in app.js).
+        NB.paintFreeShipping(root.querySelector("[data-free]"), q);
         totalEl.textContent = money(q.total) + " + tax";
         btn.disabled = false;
       })
