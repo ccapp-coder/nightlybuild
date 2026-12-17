@@ -34,7 +34,13 @@ Printify's own render. Real Printify mockups replace them once the products exis
 - **Dark first.** The store now opens every product on black and shows the black mockup
   on its card (`darkFirst` in `src/printify.ts`).
 - **Files.** Apparel 4500 x 5400 px (Printify's canvas at 300 dpi), mugs 2700 x 1155 px,
-  transparent PNG, placed at x 0.5, y 0.5, scale 1.0.
+  transparent PNG. Apparel goes in at x 0.5, y 0.5, scale 1.0.
+- **Mugs and tumblers.** The store shows one photo of a cup, its front, and Printify wraps
+  the file round the cup, so a wide design ran off both edges of that photo. Each cup file
+  is now scaled from its real inked width (`cupScale` in `printify.mjs`): on a mug the ink
+  may cover 31% of the file at the template's scale, on a tumbler 32% of the wrap (marks
+  capped at scale 0.62), and the ink is centred. Checked on Printify's own mockups,
+  2026-12-17. `node designs/printify.mjs refit --cups --go` re-applies it to the new designs.
 
 ## New designs (21)
 

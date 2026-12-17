@@ -3,6 +3,8 @@
 //   node designs/printify.mjs create  [slug ...] [--go]   new designs as DRAFT products
 //   node designs/printify.mjs refresh [slug ...] [--go]   new art on the 24 kept originals
 //   node designs/printify.mjs retire            [--go]   tag the other 48 originals "draft"
+//   node designs/printify.mjs refit   [slug ...] [--go]   re-apply the art to the new designs' existing products
+//   (refresh and refit take --cups to touch only the mugs and tumblers)
 //
 // Run `node designs/render.mjs` first (it writes designs/out/). Needs PRINTIFY_API_TOKEN
 // in the environment (in a Claude cloud session the proxy adds the real key; any
@@ -16,6 +18,7 @@
 // colours, sizes, prices, the hoodie's neck label, and which colours get the dark-ink or
 // light-ink file), so new products match the store's current blanks exactly.
 import { readFileSync, existsSync } from "node:fs";
+import { inflateSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const API = "https://api.printify.com/v1";
@@ -26,6 +29,7 @@ const OUT = here + "out/";
 
 const [cmd = "help", ...rest] = process.argv.slice(2);
 const GO = rest.includes("--go");
+const CUPS = rest.includes("--cups"); // refresh/refit: mugs and tumblers only
 const only = rest.filter((a) => !a.startsWith("--"));
 
 // The originals to retire (designs/README.md has the reasons). Titles before " - Nightly Build".
@@ -54,6 +58,9 @@ const TYPES = [
   { kind: "Mug", suffix: "Nightly Build Ceramic Mug 11oz", apparel: false },
   { kind: "Tumbler", suffix: "Nightly Build Insulated Tumbler", apparel: false },
 ];
+// The template mug's wrap scale. Fixed here, since a refreshed mug starts from its own
+// print area, whose scale this script may already have changed.
+const MUG_TEMPLATE_SCALE = 0.9212;
 // The product each type copies its blank from.
 const TEMPLATE_DESIGN = "rm -rf doubts";
 
@@ -91,6 +98,53 @@ async function upload(file) {
   return id;
 }
 
+
+// ---- mug and tumbler fit ----
+// The store shows one photo of a mug or tumbler: its front. Printify wraps the file around
+// the cup, so anything wider than the front face runs round the sides and reads cut off
+// (checked on Printify's own mockups, 2026-12-17). Each design is scaled from its real inked
+// width so the whole of it sits on the front.
+export const MUG_FACE = 0.31; // widest the ink may be, as a share of the mug file at the template's scale
+export const TUMBLER_FACE = 0.32; // share of the tumbler's wrap the ink may cover
+export const TUMBLER_MAX_SCALE = 0.62; // so the small marks grow a little, not into a billboard
+
+/** Left and right of the inked (non-transparent) pixels of an 8-bit RGBA PNG, as shares of its width. */
+export function inkSpan(buf) {
+  if (buf.readUInt32BE(0) !== 0x89504e47) throw new Error("not a PNG");
+  let off = 8, w = 0, h = 0, idat = [];
+  while (off < buf.length) {
+    const len = buf.readUInt32BE(off), type = buf.toString("ascii", off + 4, off + 8), data = buf.subarray(off + 8, off + 8 + len);
+    if (type === "IHDR") {
+      w = data.readUInt32BE(0); h = data.readUInt32BE(4);
+      if (data[8] !== 8 || data[9] !== 6 || data[12] !== 0) throw new Error("inkSpan reads 8-bit RGBA, non-interlaced PNGs only");
+    } else if (type === "IDAT") idat.push(data);
+    else if (type === "IEND") break;
+    off += 12 + len;
+  }
+  const raw = inflateSync(Buffer.concat(idat)), bpp = 4, stride = w * bpp;
+  let prev = Buffer.alloc(stride), cur = Buffer.alloc(stride), x0 = w, x1 = -1;
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)], row = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+    for (let i = 0; i < stride; i++) {
+      const a = i >= bpp ? cur[i - bpp] : 0, b = prev[i], c = i >= bpp ? prev[i - bpp] : 0;
+      let v = row[i];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+      else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      cur[i] = v & 255;
+    }
+    for (let x = 0; x < w; x++) if (cur[x * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    [prev, cur] = [cur, prev];
+  }
+  return x1 < 0 ? { left: 0.5, right: 0.5 } : { left: x0 / w, right: (x1 + 1) / w };
+}
+
+/** The scale a mug or tumbler file goes in at. */
+export function cupScale(kind, templateScale, span) {
+  const width = Math.max(span.right - span.left, 0.01);
+  if (kind === "Mug") return +Math.min(templateScale, (templateScale * MUG_FACE) / width).toFixed(4);
+  return +Math.min(TUMBLER_MAX_SCALE, TUMBLER_FACE / width).toFixed(4);
+}
+
 /** Which file a print area of the template gets: same side, same ink as the template used. */
 function inkOf(placeholder) {
   const name = placeholder.images?.[0]?.name || "";
@@ -110,9 +164,15 @@ async function printAreas(template, type, d) {
         else file = `${d.slug}_front_${ink}.png`;
         const t = ph.images[0];
         // Apparel art is laid out on the full canvas, so it goes in at scale 1. Mugs and
-        // tumblers keep the template's own wrap scale.
-        const scale = type.apparel ? 1 : t.scale;
-        placeholders.push({ position: "front", images: [{ id: await upload(file), x: 0.5, y: 0.5, scale, angle: 0 }] });
+        // tumblers are fitted to the cup's front (cupScale), from the template's mug scale.
+        let scale = 1, x = 0.5;
+        if (!type.apparel) {
+          const span = inkSpan(readFileSync(OUT + file));
+          scale = cupScale(type.kind, type.kind === "Mug" ? MUG_TEMPLATE_SCALE : t.scale, span);
+          // Centre the ink, not the file (BUGGING OUT's bug sits off to one side).
+          x = +(0.5 - ((span.left + span.right) / 2 - 0.5) * scale).toFixed(4);
+        }
+        placeholders.push({ position: "front", images: [{ id: await upload(file), x, y: 0.5, scale, angle: 0 }] });
       } else if (ph.position === "back" && type.hoodie && d.back) {
         const ink = inkOf(pa.placeholders.find((x) => x.position === "front"));
         placeholders.push({ position: "back", images: [{ id: await upload(`${d.slug}_back_${ink}.png`), x: 0.5, y: 0.5, scale: 1, angle: 0 }] });
@@ -134,8 +194,8 @@ function description(title) {
 }
 
 async function main() {
-  if (!["create", "refresh", "retire"].includes(cmd)) {
-    console.log("usage: node designs/printify.mjs create|refresh|retire [slug ...] [--go]");
+  if (!["create", "refresh", "retire", "refit"].includes(cmd)) {
+    console.log("usage: node designs/printify.mjs create|refresh|retire|refit [slug ...] [--go]");
     return;
   }
   const designs = JSON.parse(readFileSync(OUT + "designs.json", "utf8"));
@@ -158,9 +218,10 @@ async function main() {
     return;
   }
 
-  const want = designs.filter((d) => (cmd === "create" ? !d.replaces : d.replaces) && (!only.length || only.includes(d.slug)));
+  const want = designs.filter((d) => (cmd === "refresh" ? d.replaces : !d.replaces) && (!only.length || only.includes(d.slug)));
   for (const d of want) {
     for (const type of TYPES) {
+      if (CUPS && type.apparel) continue;
       const template = templates.get(type.kind);
       if (cmd === "create") {
         const title = `${d.title} - ${type.suffix}`;
@@ -175,11 +236,11 @@ async function main() {
         console.log(`  create ${title}  [${body.print_areas.map((a) => a.placeholders.map((p) => p.position).join("+")).join(", ")}]`);
         if (GO) console.log("    ->", (await api(`/shops/${SHOP}/products.json`, { method: "POST", body: JSON.stringify(body) })).id);
       } else {
-        const target = byTitle.get(`${d.replaces} - ${type.suffix}`);
+        const target = byTitle.get(`${cmd === "refit" ? d.title : d.replaces} - ${type.suffix}`);
         if (!target) { console.log("  not found:", `${d.replaces} - ${type.suffix}`); continue; }
         // Same product, same id and URL: only the art changes.
         const print_areas = await printAreas(target.blueprint_id === template.blueprint_id ? target : template, type, d);
-        console.log(`  refresh ${target.title}`);
+        console.log(`  ${cmd} ${target.title}`);
         if (GO) await api(`/shops/${SHOP}/products/${target.id}.json`, { method: "PUT", body: JSON.stringify({ print_areas }) });
       }
     }
@@ -187,4 +248,6 @@ async function main() {
   console.log(`${uploads.size} print files ${GO ? "uploaded" : "would be uploaded"}`);
 }
 
-main().catch((e) => { console.error(e.message); process.exitCode = 1; });
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main().catch((e) => { console.error(e.message); process.exitCode = 1; });
+}

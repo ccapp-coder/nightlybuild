@@ -5,6 +5,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { getCatalog, isDraft } from "../src/printify.ts";
 import { DESIGNS, REFRESH } from "../designs/designs.mjs";
+import { inkSpan, cupScale, MUG_FACE, TUMBLER_MAX_SCALE } from "../designs/printify.mjs";
+import { deflateSync } from "node:zlib";
 
 function raw(id, title, tags, colors) {
   // A Printify product: one size, the given colours in Printify's order, one front image per colour.
@@ -80,4 +82,34 @@ test("the catalog reads every page even when Printify's last_page is stale", asy
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+/** A w x h RGBA PNG, transparent except columns [x0, x1), with the given row filter. */
+function png(w, h, x0, x1, filter = 0) {
+  const rows = [];
+  for (let y = 0; y < h; y++) {
+    const row = Buffer.alloc(w * 4);
+    for (let x = x0; x < x1; x++) row.writeUInt32BE(0x112233ff, x * 4);
+    if (filter === 1) for (let i = row.length - 1; i >= 4; i--) row[i] = (row[i] - row[i - 4]) & 255; // Sub
+    rows.push(Buffer.from([filter]), row);
+  }
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+    return Buffer.concat([len, Buffer.from(type, "ascii"), data, Buffer.alloc(4)]);
+  };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(Buffer.concat(rows))), chunk("IEND", Buffer.alloc(0))]);
+}
+
+test("a mug or tumbler design is measured by its ink, not its canvas", () => {
+  for (const filter of [0, 1]) assert.deepEqual(inkSpan(png(100, 4, 30, 70, filter)), { left: 0.3, right: 0.7 });
+});
+
+test("wide mug designs shrink to fit the front; narrow ones keep the template scale", () => {
+  // Wide: the ink ends up MUG_FACE of the file at the template's scale, so it reads whole.
+  assert.equal(cupScale("Mug", 0.9212, { left: 0.2, right: 0.8 }), +((0.9212 * MUG_FACE) / 0.6).toFixed(4));
+  assert.equal(cupScale("Mug", 0.9212, { left: 0.45, right: 0.55 }), 0.9212);
+  // Never bigger than the template, never bigger than the tumbler cap.
+  assert.ok(cupScale("Mug", 0.9212, { left: 0, right: 1 }) < 0.9212);
+  assert.equal(cupScale("Tumbler", 0.42, { left: 0.45, right: 0.55 }), TUMBLER_MAX_SCALE);
 });
