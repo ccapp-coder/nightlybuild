@@ -7,6 +7,27 @@ const STRIPE_API = "https://api.stripe.com/v1";
  *  TinkerTaps), so the webhook only fulfils sessions carrying this. */
 export const STORE_TAG = "nightlybuild";
 
+/** The API version the session request is written for: the account's default and the
+ *  webhook's version on 2026-12-18. Pinned so a change of account default can't
+ *  silently drop the branding below. */
+export const STRIPE_VERSION = "2026-04-22.dahlia";
+
+/** How Checkout looks for this store. The Stripe account is shared, so without this the
+ *  page shows the account's name and logo (Courtright Collective LLC). Billing is unchanged:
+ *  the business name still appears on receipts and statements. Images are served by this
+ *  site from public/brand/ (the mark and the header wordmark). */
+export function brandingFields(siteUrl: string): Record<string, string> {
+  return {
+    "branding_settings[display_name]": "Nightly Build",
+    "branding_settings[logo][type]": "url",
+    "branding_settings[logo][url]": `${siteUrl}/brand/stripe-logo.png`,
+    "branding_settings[icon][type]": "url",
+    "branding_settings[icon][url]": `${siteUrl}/brand/stripe-icon.png`,
+    "branding_settings[background_color]": "#0b0d10", // --bg
+    "branding_settings[button_color]": "#3ccf5e", // --green
+  };
+}
+
 export interface CheckoutLine {
   productId: string;
   variantId: number;
@@ -62,6 +83,8 @@ export async function createCheckoutSession(
 
   if (env.STRIPE_TAX === "on") form.set("automatic_tax[enabled]", "true");
 
+  for (const [k, v] of Object.entries(brandingFields(env.SITE_URL))) form.set(k, v);
+
   // Compact cart snapshot for fulfillment: [[productId, variantId, qty], ...]
   const cart = lines.map((l) => [l.productId, l.variantId, l.quantity]);
   form.set("metadata[cart]", JSON.stringify(cart).slice(0, 490));
@@ -73,6 +96,7 @@ export async function createCheckoutSession(
     headers: {
       Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
       "Content-Type": "application/x-www-form-urlencoded",
+      "Stripe-Version": STRIPE_VERSION,
     },
     body: form.toString(),
   });
