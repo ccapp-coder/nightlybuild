@@ -254,8 +254,9 @@
       node.textContent = n;
       node.setAttribute("data-empty", n === 0 ? "true" : "false");
     });
-    // mobile bar
-    if (n > 0) {
+    // mobile bar (not on the cart page itself, which is where it leads)
+    var onCartPage = /^\/cart(\.html)?\/?$/.test(location.pathname);
+    if (n > 0 && !onCartPage) {
       mobileBar.classList.add("show");
       document.body.classList.add("has-cart");
       mobileBar.querySelector("[data-mb-label]").textContent = n + " item" + (n > 1 ? "s" : "") + " · " + money(subtotal());
