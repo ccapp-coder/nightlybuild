@@ -10,6 +10,13 @@ export const STORE_TAG = "nightlybuild";
 /** The API version the session request is written for: the account's default and the
  *  webhook's version on 2026-12-18. Pinned so a change of account default can't
  *  silently drop the branding below. */
+/** Business days from order to the door, shown on Checkout. US: Printify's production time
+ *  for every blank we sell (2 to 5 days, its catalog API, 2026-12-19) plus its standard US
+ *  transit (2 to 5 days, Printify help centre). The product page says the same
+ *  (public/js/product.js; test/delivery.test.mjs keeps them in step). */
+export const US_DELIVERY_DAYS = { min: 4, max: 10 };
+export const INTL_DELIVERY_DAYS = { min: 7, max: 20 };
+
 export const STRIPE_VERSION = "2026-04-22.dahlia";
 
 /** How Checkout looks for this store. The Stripe account is shared, so without this the
@@ -67,6 +74,7 @@ export async function createCheckoutSession(
 
   // Shipping as quoted: Printify's real cost, or the flat US rate when that is switched on.
   const us = shipping.country === "US";
+  const days = us ? US_DELIVERY_DAYS : INTL_DELIVERY_DAYS;
   form.set("shipping_options[0][shipping_rate_data][type]", "fixed_amount");
   form.set(
     "shipping_options[0][shipping_rate_data][display_name]",
@@ -77,9 +85,9 @@ export async function createCheckoutSession(
   form.set("shipping_options[0][shipping_rate_data][tax_behavior]", "exclusive");
   form.set("shipping_options[0][shipping_rate_data][tax_code]", "txcd_92010001");
   form.set("shipping_options[0][shipping_rate_data][delivery_estimate][minimum][unit]", "business_day");
-  form.set("shipping_options[0][shipping_rate_data][delivery_estimate][minimum][value]", us ? "5" : "7");
+  form.set("shipping_options[0][shipping_rate_data][delivery_estimate][minimum][value]", String(days.min));
   form.set("shipping_options[0][shipping_rate_data][delivery_estimate][maximum][unit]", "business_day");
-  form.set("shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]", us ? "10" : "20");
+  form.set("shipping_options[0][shipping_rate_data][delivery_estimate][maximum][value]", String(days.max));
 
   if (env.STRIPE_TAX === "on") form.set("automatic_tax[enabled]", "true");
 

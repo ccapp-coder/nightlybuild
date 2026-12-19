@@ -73,7 +73,7 @@
           (hasSizes() ? '<div class="opt-group"><h3>Size</h3><div class="sizes" data-sizes></div></div>' : "") +
           '<div class="opt-group"><h3>Quantity</h3><div class="qty"><button data-dec aria-label="Decrease">−</button><span data-qty>1</span><button data-inc aria-label="Increase">+</button></div></div>' +
           '<div class="add-row"><button class="btn btn-primary btn-block" data-add>Add to cart</button></div>' +
-          '<p class="note">Printed on demand the moment you order. Most builds ship in 2 to 5 business days. No warehouse, no waste.</p>' +
+          '<p class="note">Printed on demand the moment you order. Made in 2 to 5 business days, then 2 to 5 to reach you in the US: about 4 to 10 business days in all. No warehouse, no waste.</p>' +
           (P.description ? '<div class="details"><h3 class="details-h">Details</h3><p class="desc">' + NB.esc(P.description) + "</p></div>" : "") +
         "</div>" +
       "</div></div>"
