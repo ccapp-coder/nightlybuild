@@ -531,21 +531,6 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 .beat-2, .beat-3, .beat-line { font-family: var(--mono); font-weight: 600; font-size: var(--step-3); line-height: 1.2; max-width: 18ch; text-wrap: balance; }
 .beat-line { margin: 0 0 var(--space-5); }
 
-/* odometer clock: each digit is a strip moved by transform */
-.clock {
-  margin: 0; display: inline-flex; align-items: center; gap: .04em; justify-self: start;
-  font-family: var(--mono); font-weight: 600; font-size: var(--step-2); line-height: 1;
-  color: var(--green); padding: .35em .6em; border: 1px solid rgba(60,207,94,.35); border-radius: 10px;
-  background: rgba(4,6,11,.55); font-variant-numeric: tabular-nums;
-}
-.odo { display: inline-block; height: 1em; overflow: hidden; }
-.odo-strip { display: flex; flex-direction: column; transform: translate3d(0, calc(var(--d) * -1em), 0); transition: transform .22s cubic-bezier(.2,.7,.2,1); }
-.odo-strip > span { display: block; height: 1em; text-align: right; }
-.odo-h { --d: 5; min-width: 2ch; }
-.odo-m10 { --d: 0; }
-.odo-m1 { --d: 4; }
-.odo-ampm { margin-left: .35em; font-size: .6em; color: var(--muted); }
-
 /* JS on: a tall section, a sticky stage, and the dusk starting frame */
 .js .scene { height: 300vh; }
 .js .scene-stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
@@ -553,12 +538,9 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 .js .scene .moon, .js .scene .stars, .js .room-lamp, .js .room-laptop { opacity: 0; }
 .js .city-lights { opacity: 1; }
 .js .sky-dusk, .js .sun, .js .scene .moon, .js .scene .stars, .js .city-lights, .js .room-lamp, .js .room-laptop, .js .scene-land { will-change: opacity, transform; }
-.js .beat { grid-area: 2 / 1; }
+.js .beat { grid-area: 1 / 1; }
 .js .beat-2, .js .beat-3 { display: block; opacity: 0; }
 .js .beat-final { opacity: 0; pointer-events: none; }
-.js .odo-h { --d: 0; }
-.js .odo-m10 { --d: 4; }
-.js .odo-m1 { --d: 1; }
 @media (max-width: 640px) { .js .scene { height: 240vh; height: 240svh; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -572,8 +554,6 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
   .js .beat-final { pointer-events: auto; }
   .js .scene-land { height: var(--land); }
   .js .scene-copy { padding-bottom: calc(var(--land) * 0.72); }
-  .js .odo-h { --d: 5; } .js .odo-m10 { --d: 0; } .js .odo-m1 { --d: 4; }
-  .odo-strip { transition: none; }
 }
 
 /* ---------- Founder ---------- */

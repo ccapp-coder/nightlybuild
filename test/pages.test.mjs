@@ -12,10 +12,7 @@ test("the scroll scene only ever changes opacity and transform", () => {
   const writes = [...js.matchAll(/\.style\.([a-zA-Z]+)\s*=/g)].map((m) => m[1]);
   assert.ok(writes.length > 0);
   for (const w of writes) assert.ok(["opacity", "transform", "pointerEvents"].includes(w), `scene.js sets style.${w}`);
-  // The clock digits move through --d, which the CSS only uses inside transform.
-  for (const m of js.matchAll(/setProperty\("([^"]+)"/g)) assert.equal(m[1], "--d");
-  const css = read("public/css/style.css");
-  assert.match(css, /\.odo-strip \{[^}]*transform: translate3d\(0, calc\(var\(--d\) \* -1em\), 0\)/);
+  assert.ok(!/setProperty\(/.test(js), "no custom properties either");
 });
 
 test("reduced motion gets the final lit frame and no tall scroll section", () => {
