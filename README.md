@@ -188,8 +188,10 @@ the background; from then on every price follows cost.
   Other countries never ship free. Shown in the top bar of every page, in the cart drawer and
   on the cart page (amount to go and a progress bar, both drawn by one function,
   `NB.paintFreeShipping` in `public/js/app.js`, from the server's quote) and under the
-  price on product pages. The bar's text is static
-  HTML; `npm test` fails if it stops matching the config.
+  price on product pages. The rule is "at or above", so the wording is "$100 or more",
+  never "over $100", and it comes from one function, `NB.freeShippingLine` in
+  `public/js/app.js`. The top bar repaints itself from `/api/config`; its static HTML is
+  only the first paint, and `npm test` fails if it stops matching the config.
 
 Printify's US costs, from the store's own Printify quotes (2026-12-16):
 

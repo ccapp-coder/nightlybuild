@@ -190,6 +190,38 @@
       note: gap > 0 ? "Add " + money(gap) + " more for free US shipping." : "You've got free US shipping.",
     };
   }
+  // The one wording of the free-shipping rule. The server ships free when the US subtotal
+  // is AT OR ABOVE US_FREE_SHIPPING_OVER_CENTS (src/shipping.ts), so $100 itself qualifies:
+  // "or more", never "over". The top bar and the product page both use this line.
+  function freeShippingLine(cents) {
+    return "Free US shipping on orders of " + money(cents) + " or more";
+  }
+  // The top bar's static text is a fallback (npm test pins it to the config). Once the
+  // server's threshold is known, repaint it from that, so the setting is the only source.
+  var FREE_OVER_KEY = "nb_free_over_v1";
+  function paintShipBars(cents) {
+    var bars = document.querySelectorAll("[data-ship-bar]");
+    for (var i = 0; i < bars.length; i++) {
+      if (cents > 0) { bars[i].textContent = freeShippingLine(cents); bars[i].hidden = false; }
+      else bars[i].hidden = true;
+    }
+  }
+  function loadShipBar() {
+    var cached = null;
+    try { cached = sessionStorage.getItem(FREE_OVER_KEY); } catch (e) {}
+    if (cached != null) return paintShipBars(Number(cached));
+    fetch("/api/config")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (!cfg) return;
+        var cents = Number(cfg.freeShippingOverUS) || 0;
+        try { sessionStorage.setItem(FREE_OVER_KEY, String(cents)); } catch (e) {}
+        paintShipBars(cents);
+      })
+      .catch(function () {});
+  }
+  loadShipBar();
+
   var FREE_SHIP_BOX =
     '<div class="free-ship" data-free hidden>' +
       '<p class="free-ship-note" data-free-note aria-live="polite"></p>' +
@@ -382,6 +414,7 @@
     api: api,
     getCatalog: getCatalog,
     freeShipping: freeShipping,
+    freeShippingLine: freeShippingLine,
     freeShipBox: FREE_SHIP_BOX,
     paintFreeShipping: paintFreeShipping,
     cart: {

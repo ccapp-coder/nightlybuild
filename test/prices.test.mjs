@@ -243,14 +243,14 @@ test("international carts never ship free, however big", async () => {
 
 // ---- the static top bar says the configured threshold ----
 
-test("every page's top bar matches US_FREE_SHIPPING_OVER_CENTS", () => {
+test("every page's top bar matches US_FREE_SHIPPING_OVER_CENTS, worded or more", () => {
   const dollars = "$" + Number(VARS.US_FREE_SHIPPING_OVER_CENTS) / 100;
   const pages = ["index", "shop", "product", "cart", "about", "contact", "privacy", "terms", "success"];
   for (const page of pages) {
     const html = readFileSync(new URL(`../public/${page}.html`, import.meta.url), "utf8");
     const bar = html.match(/<p class="ship-bar"[^>]*>([^<]*)<\/p>/);
     assert.ok(bar, `${page}.html has the bar`);
-    assert.equal(bar[1], `Free US shipping over ${dollars}`, page);
+    assert.equal(bar[1], `Free US shipping on orders of ${dollars} or more`, page);
   }
 });
 
