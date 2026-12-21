@@ -37,8 +37,25 @@ export default {
         return await serveSitemap(env, ctx);
       }
 
-      // Everything else: static assets (html_handling maps /shop -> /shop.html, etc.)
-      return env.ASSETS.fetch(request);
+      // Short, guessable addresses for the policies people look for. Both live in Terms.
+      const policy = POLICY_REDIRECTS[pathname.replace(/\/+$/, "")];
+      if (policy) {
+        return new Response(null, { status: 301, headers: { Location: new URL(policy, url).toString(), "Cache-Control": "public, max-age=86400" } });
+      }
+
+      // The 404 template itself is not a page of its own.
+      if (pathname === "/404" || pathname === "/404.html") {
+        return await notFoundPage(env, request, url, "");
+      }
+
+      // Everything else: static assets (html_handling maps /shop -> /shop.html, etc.).
+      // With not_found_handling = "none" an unknown path came back as an empty 404;
+      // it now gets the store's own 404 page, still with a 404 status.
+      const asset = await env.ASSETS.fetch(request);
+      if (asset.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
+        return await notFoundPage(env, request, url, "");
+      }
+      return asset;
     } catch (err: any) {
       console.error("Unhandled error:", err?.stack ?? err);
       if (pathname.startsWith("/api/")) {
@@ -59,6 +76,20 @@ function esc(s: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+/**
+ * Joins a description's lines into one run of text, ending each with a full stop when it
+ * has no closing punctuation. The descriptions open with the design name on its own line,
+ * which otherwise ran straight into the copy ("...THING Part of Nightly Build"). 2026-12-21.
+ */
+export function sentences(text: string): string {
+  return String(text ?? "")
+    .split(/\n+/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .map((line) => (/[.!?\u2026]["'\u201d\u2019)]*$/.test(line) ? line : line + "."))
+    .join(" ");
 }
 
 /** Google renders ~155 characters of a description; cut on a word boundary. */
@@ -115,7 +146,7 @@ async function serveProductPage(
       to.search = url.search;
       return new Response(null, { status: 301, headers: { Location: to.toString(), "Cache-Control": "public, max-age=86400" } });
     }
-    return notFoundPage(handle);
+    return await notFoundPage(env, request, url, handle);
   }
 
   const canonical = `${SITE_ORIGIN}/p/${encodeURIComponent(product.handle)}`;
@@ -123,7 +154,7 @@ async function serveProductPage(
   const fullName = productName(product);
   const title = `${fullName} | nightly build`;
   const description = clamp(
-    cleanDescription(product.description) || `${product.productType} from Nightly Build, printed on demand.`
+    sentences(cleanDescription(product.description)) || `${product.productType} from Nightly Build, printed on demand.`
   );
   const image = product.images[0] ?? `${SITE_ORIGIN}/img/og.png`;
 
@@ -234,30 +265,34 @@ async function serveSitemap(env: Env, ctx: ExecutionContext): Promise<Response> 
 }
 
 /** 404 for a slug with no product, marked noindex so a stray link cannot index it. */
-function notFoundPage(handle: string): Response {
-  const body = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Not found | nightly build</title>
-<meta name="description" content="This drop does not exist.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css">
-</head>
-<body style="margin:0;background:#0b0d10;color:#edebe4;font-family:system-ui,sans-serif">
-<main style="max-width:44rem;margin:0 auto;padding:6rem 1.5rem">
-<h1 style="font-size:1.6rem;margin:0 0 .75rem">No drop at this address.</h1>
-<p style="opacity:.75;margin:0 0 1.75rem">${handle ? `Nothing is published under &ldquo;${esc(handle)}&rdquo;.` : "That link is missing a product."}</p>
-<a href="/shop" style="color:#edebe4">Browse the shop &rarr;</a>
-</main>
-</body>
-</html>`;
-  return new Response(body, {
-    status: 404,
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
-  });
+/** Addresses that redirect into a section of Terms (2026-12-21). */
+export const POLICY_REDIRECTS: Record<string, string> = {
+  "/shipping": "/terms#shipping",
+  "/returns": "/terms#returns",
+};
+
+/**
+ * The store's 404 page (public/404.html: header, footer, a way back to the shop) with a
+ * real 404 status. For an unknown product handle the detail line names it.
+ */
+async function notFoundPage(env: Env, request: Request, url: URL, handle: string): Promise<Response> {
+  const headers = { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" };
+  let page: Response | null = null;
+  try {
+    page = await env.ASSETS.fetch(new Request(new URL("/404", url), { method: "GET", headers: request.headers }));
+  } catch (err: any) {
+    console.error("404 template fetch failed", err?.message ?? err);
+  }
+  if (!page || !page.ok) {
+    return new Response('<!doctype html><title>Not found | nightly build</title><p>Nothing at this address. <a href="/shop">Browse the shop</a></p>', { status: 404, headers });
+  }
+  const detail = handle
+    ? `Nothing is published under &ldquo;${esc(handle)}&rdquo;. It may have sold through a drop, or the link has a typo.`
+    : null;
+  const body = detail
+    ? new HTMLRewriter().on("[data-404-detail]", { element(el) { el.setInnerContent(detail, { html: true }); } }).transform(page).body
+    : page.body;
+  return new Response(request.method === "HEAD" ? null : body, { status: 404, headers });
 }
 
 async function handleApi(

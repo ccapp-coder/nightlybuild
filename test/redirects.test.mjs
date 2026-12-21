@@ -32,12 +32,18 @@ const MUG = product("6a64b7f5fa6c2bfd160864a0", "SHOWED UP FOR MYSELF AGAIN - Ni
 const CATALOG = [...MOVES.map(([, n]) => product(n, titleOf(n))), MUG];
 const handleOf = (newId) => CATALOG.find((p) => p.id === newId).handle;
 
+const NOT_FOUND_HTML = readFileSync(new URL("../public/404.html", import.meta.url), "utf8");
 function makeEnv(products = CATALOG) {
   const kv = new Map([["catalog:v3", { updatedAt: Date.now(), products }]]);
   return {
     RETAIL_PRICES_CENTS: "Hoodie=5700,Tee=2900,Mug=1900,Tumbler=4900",
     CATALOG_KV: { get: async (k) => (kv.has(k) ? structuredClone(kv.get(k)) : null), put: async (k, v) => kv.set(k, JSON.parse(v)) },
-    ASSETS: { fetch: async () => new Response("<html><head><title>t</title></head><body></body></html>", { headers: { "content-type": "text/html" } }) },
+    ASSETS: {
+      fetch: async (req) =>
+        new URL(req.url).pathname === "/404"
+          ? new Response(NOT_FOUND_HTML, { headers: { "content-type": "text/html" } })
+          : new Response("<html><head><title>t</title></head><body></body></html>", { headers: { "content-type": "text/html" } }),
+    },
   };
 }
 const ctx = { waitUntil() {} };
@@ -54,7 +60,7 @@ async function expectMove(path, newId) {
 async function expectNotFound(path, env) {
   const res = await get(path, env);
   assert.equal(res.status, 404, `${path} should 404`);
-  assert.match(await res.text(), /No drop at this address\./);
+  assert.match(await res.text(), /Nothing at this address\./);
 }
 
 test("the redirect table is exactly data/hoodie-id-map-2026-12-16.txt", () => {

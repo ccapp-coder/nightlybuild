@@ -1,0 +1,3332 @@
+[
+{
+"handle": "ctrl-z-my-bedtime-nightly-build-insulated-tumble-052648",
+"title": "CTRL+Z MY BEDTIME",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "ctrl-z-my-bedtime-nightly-build-ceramic-mug-11oz-060e6f",
+"title": "CTRL+Z MY BEDTIME",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "ctrl-z-my-bedtime-nightly-build-hoodie-0c0440",
+"title": "CTRL+Z MY BEDTIME",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "ctrl-z-my-bedtime-nightly-build-t-shirt-0769b5",
+"title": "CTRL+Z MY BEDTIME",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "exit-0-nightly-build-insulated-tumbler-0769b2",
+"title": "$ EXIT 0",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "exit-0-nightly-build-ceramic-mug-11oz-0eb027",
+"title": "$ EXIT 0",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "exit-0-nightly-build-hoodie-0eb021",
+"title": "$ EXIT 0",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "exit-0-nightly-build-t-shirt-07699e",
+"title": "$ EXIT 0",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "merge-conflict-me-vs-sleep-nightly-build-insulat-0c0419",
+"title": "MERGE CONFLICT: ME VS. SLEEP",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "merge-conflict-me-vs-sleep-nightly-build-ceramic-07699a",
+"title": "MERGE CONFLICT: ME VS. SLEEP",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "merge-conflict-me-vs-sleep-nightly-build-hoodie-0cea91",
+"title": "MERGE CONFLICT: ME VS. SLEEP",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "merge-conflict-me-vs-sleep-nightly-build-t-shirt-085b39",
+"title": "MERGE CONFLICT: ME VS. SLEEP",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "git-commit-m-one-more-thing-nightly-build-insula-085b35",
+"title": "GIT COMMIT -M \"ONE MORE THING\"",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "git-commit-m-one-more-thing-nightly-build-cerami-076985",
+"title": "GIT COMMIT -M \"ONE MORE THING\"",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "git-commit-m-one-more-thing-nightly-build-hoodie-0eb008",
+"title": "GIT COMMIT -M \"ONE MORE THING\"",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "git-commit-m-one-more-thing-nightly-build-t-shir-0ea4c7",
+"title": "GIT COMMIT -M \"ONE MORE THING\"",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "prompted-never-prompt-nightly-build-insulated-tu-07696a",
+"title": "PROMPTED, NEVER PROMPT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "prompted-never-prompt-nightly-build-ceramic-mug--076967",
+"title": "PROMPTED, NEVER PROMPT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "prompted-never-prompt-nightly-build-hoodie-0cea50",
+"title": "PROMPTED, NEVER PROMPT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "prompted-never-prompt-nightly-build-t-shirt-076955",
+"title": "PROMPTED, NEVER PROMPT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "prompt-engineer-i-asked-nicely-nightly-build-ins-076951",
+"title": "PROMPT ENGINEER (I ASKED NICELY)",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "prompt-engineer-i-asked-nicely-nightly-build-cer-0b3726",
+"title": "PROMPT ENGINEER (I ASKED NICELY)",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "prompt-engineer-i-asked-nicely-nightly-build-hoo-0b3721",
+"title": "PROMPT ENGINEER (I ASKED NICELY)",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "prompt-engineer-i-asked-nicely-nightly-build-t-s-0cea36",
+"title": "PROMPT ENGINEER (I ASKED NICELY)",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "while-kids-asleep-build-nightly-build-insulated--07693b",
+"title": "WHILE (KIDS.ASLEEP) { BUILD(); }",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "while-kids-asleep-build-nightly-build-ceramic-mu-0ea4a0",
+"title": "WHILE (KIDS.ASLEEP) { BUILD(); }",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "while-kids-asleep-build-nightly-build-hoodie-0ea49d",
+"title": "WHILE (KIDS.ASLEEP) { BUILD(); }",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "while-kids-asleep-build-nightly-build-t-shirt-076923",
+"title": "WHILE (KIDS.ASLEEP) { BUILD(); }",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "commented-my-code-for-once-nightly-build-insulat-0eafca",
+"title": "COMMENTED MY CODE. FOR ONCE.",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "commented-my-code-for-once-nightly-build-ceramic-0b370b",
+"title": "COMMENTED MY CODE. FOR ONCE.",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "commented-my-code-for-once-nightly-build-hoodie-07691c",
+"title": "COMMENTED MY CODE. FOR ONCE.",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "commented-my-code-for-once-nightly-build-t-shirt-07690d",
+"title": "COMMENTED MY CODE. FOR ONCE.",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "making-code-less-of-a-secret-nightly-build-insul-0b36f9",
+"title": "MAKING CODE LESS OF A SECRET",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "making-code-less-of-a-secret-nightly-build-ceram-0eafb4",
+"title": "MAKING CODE LESS OF A SECRET",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "making-code-less-of-a-secret-nightly-build-hoodi-0b36f6",
+"title": "MAKING CODE LESS OF A SECRET",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "making-code-less-of-a-secret-nightly-build-t-shi-0bc1f6",
+"title": "MAKING CODE LESS OF A SECRET",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "warning-running-on-coffee-nightly-build-insulate-0b36e9",
+"title": "WARNING: RUNNING ON COFFEE",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "warning-running-on-coffee-nightly-build-ceramic--0eafa6",
+"title": "WARNING: RUNNING ON COFFEE",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "warning-running-on-coffee-nightly-build-hoodie-0b36e3",
+"title": "WARNING: RUNNING ON COFFEE",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "warning-running-on-coffee-nightly-build-t-shirt-0bc1e7",
+"title": "WARNING: RUNNING ON COFFEE",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "all-tests-passing-nightly-build-insulated-tumble-0b36ce",
+"title": "ALL TESTS PASSING",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "all-tests-passing-nightly-build-ceramic-mug-11oz-0bc1e1",
+"title": "ALL TESTS PASSING",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "all-tests-passing-nightly-build-hoodie-0eaf85",
+"title": "ALL TESTS PASSING",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "all-tests-passing-nightly-build-t-shirt-0ce9db",
+"title": "ALL TESTS PASSING",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "bugging-out-nightly-build-insulated-tumbler-0ce9d8",
+"title": "BUGGING OUT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "bugging-out-nightly-build-ceramic-mug-11oz-0ce9d6",
+"title": "BUGGING OUT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "bugging-out-nightly-build-hoodie-0ce9d3",
+"title": "BUGGING OUT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "bugging-out-nightly-build-t-shirt-0525cf",
+"title": "BUGGING OUT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "favorite-job-this-nightly-build-insulated-tumble-0ce9cd",
+"title": "> FAVORITE_JOB: THIS",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "favorite-job-this-nightly-build-ceramic-mug-11oz-060dc4",
+"title": "> FAVORITE_JOB: THIS",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "favorite-job-this-nightly-build-hoodie-07179c",
+"title": "> FAVORITE_JOB: THIS",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "favorite-job-this-nightly-build-t-shirt-0bc1c0",
+"title": "> FAVORITE_JOB: THIS",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "day-job-9-to-5-favorite-job-9-to-1-nightly-build-07107d",
+"title": "DAY JOB 9 TO 5, FAVORITE JOB 9 TO 1",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "day-job-9-to-5-favorite-job-9-to-1-nightly-build-060dbc",
+"title": "DAY JOB 9 TO 5, FAVORITE JOB 9 TO 1",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "day-job-9-to-5-favorite-job-9-to-1-nightly-build-0768c3",
+"title": "DAY JOB 9 TO 5, FAVORITE JOB 9 TO 1",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "day-job-9-to-5-favorite-job-9-to-1-nightly-build-0bc1a3",
+"title": "DAY JOB 9 TO 5, FAVORITE JOB 9 TO 1",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "one-window-still-on-nightly-build-insulated-tumb-0bc19d",
+"title": "ONE WINDOW STILL ON",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "one-window-still-on-nightly-build-ceramic-mug-11-0768b6",
+"title": "ONE WINDOW STILL ON",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Second Shift",
+"colors": []
+},
+{
+"handle": "one-window-still-on-nightly-build-hoodie-0768b1",
+"title": "ONE WINDOW STILL ON",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "one-window-still-on-nightly-build-t-shirt-0bc18b",
+"title": "ONE WINDOW STILL ON",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Second Shift",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "wq-save-and-quit-nightly-build-insulated-tumbler-0c0380",
+"title": ":wq SAVE AND QUIT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "wq-save-and-quit-nightly-build-ceramic-mug-11oz-0b368f",
+"title": ":wq SAVE AND QUIT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "wq-save-and-quit-nightly-build-hoodie-0768a2",
+"title": ":wq SAVE AND QUIT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "wq-save-and-quit-nightly-build-t-shirt-07689d",
+"title": ":wq SAVE AND QUIT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "night-mode-nightly-build-insulated-tumbler-076899",
+"title": "NIGHT MODE",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "night-mode-nightly-build-ceramic-mug-11oz-01e9cb",
+"title": "NIGHT MODE",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "night-mode-nightly-build-hoodie-01e9c7",
+"title": "NIGHT MODE",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "night-mode-nightly-build-t-shirt-0eaf43",
+"title": "NIGHT MODE",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "merged-nightly-build-insulated-tumbler-0bc17d",
+"title": "MERGED",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "merged-nightly-build-ceramic-mug-11oz-060d98",
+"title": "MERGED",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "merged-nightly-build-hoodie-071050",
+"title": "MERGED",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "merged-nightly-build-t-shirt-0bc176",
+"title": "MERGED",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "passed-nightly-build-insulated-tumbler-0ea422",
+"title": "PASSED",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "passed-nightly-build-ceramic-mug-11oz-02ced6",
+"title": "PASSED",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "passed-nightly-build-hoodie-02ced2",
+"title": "PASSED",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "passed-nightly-build-t-shirt-05258f",
+"title": "PASSED",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "scope-nightly-build-insulated-tumbler-0ce97d",
+"title": "{ } SCOPE",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "scope-nightly-build-ceramic-mug-11oz-0ea414",
+"title": "{ } SCOPE",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "scope-nightly-build-hoodie-0b366b",
+"title": "{ } SCOPE",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "scope-nightly-build-t-shirt-0bc164",
+"title": "{ } SCOPE",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "the-prompt-nightly-build-insulated-tumbler-07687a",
+"title": ">_ THE PROMPT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "the-prompt-nightly-build-ceramic-mug-11oz-05257d",
+"title": ">_ THE PROMPT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Marks",
+"colors": []
+},
+{
+"handle": "the-prompt-nightly-build-hoodie-0bc163",
+"title": ">_ THE PROMPT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "the-prompt-nightly-build-t-shirt-052579",
+"title": ">_ THE PROMPT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Marks",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "built-while-you-slept-nightly-build-hoodie-065e56",
+"title": "BUILT WHILE YOU SLEPT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "overnight-success-several-years-running-nightly--08cdd3",
+"title": "OVERNIGHT SUCCESS SEVERAL YEARS RUNNING",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "building-in-public-panicking-in-private-nightly--07f7e6",
+"title": "BUILDING IN PUBLIC PANICKING IN PRIVATE",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "shipped-beats-perfect-nightly-build-hoodie-013dcf",
+"title": "SHIPPED BEATS PERFECT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "deploy-on-friday-i-dare-you-nightly-build-hoodie-0a0a90",
+"title": "DEPLOY ON FRIDAY I DARE YOU",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "while-alive-build-nightly-build-hoodie-04e939",
+"title": "while(alive){ build(); }",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "rm-rf-doubts-nightly-build-hoodie-04e805",
+"title": "rm -rf doubts",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "it-s-not-a-bug-it-s-unscoped-nightly-build-hoodi-04e73b",
+"title": "IT'S NOT A BUG IT'S UNSCOPED",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "green-build-good-night-nightly-build-hoodie-04de20",
+"title": "GREEN BUILD, GOOD NIGHT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 01",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "sudo-sleep-later-nightly-build-hoodie-0e57a2",
+"title": "SUDO SLEEP LATER",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 01",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "my-daily-standup-is-getting-out-of-bed-nightly-b-0c1cfa",
+"title": "MY DAILY STANDUP IS GETTING OUT OF BED",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "work-life-balance-is-on-the-roadmap-q4-probably--0131f7",
+"title": "WORK-LIFE BALANCE IS ON THE ROADMAP (Q4, PROBABLY)",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "it-s-not-procrastination-if-you-call-it-refactor-04d8b1",
+"title": "IT'S NOT PROCRASTINATION IF YOU CALL IT REFACTORING",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "sleep-is-just-offline-mode-nightly-build-hoodie-013091",
+"title": "SLEEP IS JUST OFFLINE MODE",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "turning-coffee-into-commits-nightly-build-hoodie-032042",
+"title": "TURNING COFFEE INTO COMMITS",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "ceo-cto-and-head-of-refilling-the-printer-nightl-024777",
+"title": "CEO, CTO, AND HEAD OF REFILLING THE PRINTER",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "i-read-the-docs-so-you-don-t-have-to-nightly-bui-04e51f",
+"title": "I READ THE DOCS SO YOU DON'T HAVE TO",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "my-growth-strategy-hope-and-good-ux-nightly-buil-050568",
+"title": "MY GROWTH STRATEGY: HOPE AND GOOD UX",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "dark-mode-isn-t-a-theme-it-s-a-personality-night-00d06f",
+"title": "DARK MODE ISN'T A THEME, IT'S A PERSONALITY",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "terror-driven-development-nightly-build-hoodie-04e1ed",
+"title": "TERROR-DRIVEN DEVELOPMENT",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "still-undefeated-against-the-snooze-button-night-0a3627",
+"title": "STILL UNDEFEATED AGAINST THE SNOOZE BUTTON",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "small-hours-big-plans-nightly-build-hoodie-0873ce",
+"title": "SMALL HOURS, BIG PLANS",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "the-11pm-club-nightly-build-hoodie-091925",
+"title": "THE 11PM CLUB",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "showed-up-for-myself-again-nightly-build-hoodie-0912f5",
+"title": "SHOWED UP FOR MYSELF AGAIN",
+"kind": "Hoodie",
+"productType": "Hoodie",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Charcoal"
+},
+{
+"name": "Sport Grey"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "showed-up-for-myself-again-nightly-build-insulat-0fbc1c",
+"title": "SHOWED UP FOR MYSELF AGAIN",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "the-11pm-club-nightly-build-insulated-tumbler-0dec4a",
+"title": "THE 11PM CLUB",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "small-hours-big-plans-nightly-build-insulated-tu-0fbc00",
+"title": "SMALL HOURS, BIG PLANS",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "showed-up-for-myself-again-nightly-build-ceramic-0864a0",
+"title": "SHOWED UP FOR MYSELF AGAIN",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 03",
+"colors": []
+},
+{
+"handle": "the-11pm-club-nightly-build-ceramic-mug-11oz-047784",
+"title": "THE 11PM CLUB",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 03",
+"colors": []
+},
+{
+"handle": "small-hours-big-plans-nightly-build-ceramic-mug--0fdbe4",
+"title": "SMALL HOURS, BIG PLANS",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 03",
+"colors": []
+},
+{
+"handle": "showed-up-for-myself-again-nightly-build-t-shirt-0dec0c",
+"title": "SHOWED UP FOR MYSELF AGAIN",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "the-11pm-club-nightly-build-t-shirt-0fdb8e",
+"title": "THE 11PM CLUB",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "small-hours-big-plans-nightly-build-t-shirt-081dc9",
+"title": "SMALL HOURS, BIG PLANS",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 03",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "still-undefeated-against-the-snooze-button-night-000580",
+"title": "STILL UNDEFEATED AGAINST THE SNOOZE BUTTON",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "terror-driven-development-nightly-build-insulate-0da8f3",
+"title": "TERROR-DRIVEN DEVELOPMENT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "dark-mode-isn-t-a-theme-it-s-a-personality-night-0c6d93",
+"title": "DARK MODE ISN'T A THEME, IT'S A PERSONALITY",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "my-growth-strategy-hope-and-good-ux-nightly-buil-000572",
+"title": "MY GROWTH STRATEGY: HOPE AND GOOD UX",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "i-read-the-docs-so-you-don-t-have-to-nightly-bui-0615a8",
+"title": "I READ THE DOCS SO YOU DON'T HAVE TO",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "ceo-cto-and-head-of-refilling-the-printer-nightl-0de33b",
+"title": "CEO, CTO, AND HEAD OF REFILLING THE PRINTER",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "turning-coffee-into-commits-nightly-build-insula-03719f",
+"title": "TURNING COFFEE INTO COMMITS",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "sleep-is-just-offline-mode-nightly-build-insulat-0615a4",
+"title": "SLEEP IS JUST OFFLINE MODE",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "it-s-not-procrastination-if-you-call-it-refactor-0de335",
+"title": "IT'S NOT PROCRASTINATION IF YOU CALL IT REFACTORING",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "work-life-balance-is-on-the-roadmap-q4-probably--03718c",
+"title": "WORK-LIFE BALANCE IS ON THE ROADMAP (Q4, PROBABLY)",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "my-daily-standup-is-getting-out-of-bed-nightly-b-0b7b23",
+"title": "MY DAILY STANDUP IS GETTING OUT OF BED",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "sudo-sleep-later-nightly-build-insulated-tumbler-0c6d76",
+"title": "SUDO SLEEP LATER",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 01",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "green-build-good-night-nightly-build-insulated-t-07f336",
+"title": "GREEN BUILD, GOOD NIGHT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Drop 01",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "still-undefeated-against-the-snooze-button-night-037159",
+"title": "STILL UNDEFEATED AGAINST THE SNOOZE BUTTON",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "terror-driven-development-nightly-build-ceramic--0b7ae9",
+"title": "TERROR-DRIVEN DEVELOPMENT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "dark-mode-isn-t-a-theme-it-s-a-personality-night-0da889",
+"title": "DARK MODE ISN'T A THEME, IT'S A PERSONALITY",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "my-growth-strategy-hope-and-good-ux-nightly-buil-0c5186",
+"title": "MY GROWTH STRATEGY: HOPE AND GOOD UX",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "i-read-the-docs-so-you-don-t-have-to-nightly-bui-0de2fb",
+"title": "I READ THE DOCS SO YOU DON'T HAVE TO",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "ceo-cto-and-head-of-refilling-the-printer-nightl-0c517d",
+"title": "CEO, CTO, AND HEAD OF REFILLING THE PRINTER",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "turning-coffee-into-commits-nightly-build-cerami-0b7ace",
+"title": "TURNING COFFEE INTO COMMITS",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "sleep-is-just-offline-mode-nightly-build-ceramic-0de2f9",
+"title": "SLEEP IS JUST OFFLINE MODE",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "it-s-not-procrastination-if-you-call-it-refactor-0da876",
+"title": "IT'S NOT PROCRASTINATION IF YOU CALL IT REFACTORING",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "work-life-balance-is-on-the-roadmap-q4-probably--0c5170",
+"title": "WORK-LIFE BALANCE IS ON THE ROADMAP (Q4, PROBABLY)",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "my-daily-standup-is-getting-out-of-bed-nightly-b-0da872",
+"title": "MY DAILY STANDUP IS GETTING OUT OF BED",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 02",
+"colors": []
+},
+{
+"handle": "sudo-sleep-later-nightly-build-ceramic-mug-11oz-0c6d41",
+"title": "SUDO SLEEP LATER",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 01",
+"colors": []
+},
+{
+"handle": "green-build-good-night-nightly-build-ceramic-mug-07f300",
+"title": "GREEN BUILD, GOOD NIGHT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Drop 01",
+"colors": []
+},
+{
+"handle": "still-undefeated-against-the-snooze-button-night-06152a",
+"title": "STILL UNDEFEATED AGAINST THE SNOOZE BUTTON",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "terror-driven-development-nightly-build-t-shirt-0c6cd6",
+"title": "TERROR-DRIVEN DEVELOPMENT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "dark-mode-isn-t-a-theme-it-s-a-personality-night-0da799",
+"title": "DARK MODE ISN'T A THEME, IT'S A PERSONALITY",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "my-growth-strategy-hope-and-good-ux-nightly-buil-0e04ea",
+"title": "MY GROWTH STRATEGY: HOPE AND GOOD UX",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "i-read-the-docs-so-you-don-t-have-to-nightly-bui-0c5025",
+"title": "I READ THE DOCS SO YOU DON'T HAVE TO",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "ceo-cto-and-head-of-refilling-the-printer-nightl-0da712",
+"title": "CEO, CTO, AND HEAD OF REFILLING THE PRINTER",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "turning-coffee-into-commits-nightly-build-t-shir-0b7952",
+"title": "TURNING COFFEE INTO COMMITS",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "sleep-is-just-offline-mode-nightly-build-t-shirt-07f244",
+"title": "SLEEP IS JUST OFFLINE MODE",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "it-s-not-procrastination-if-you-call-it-refactor-0812f1",
+"title": "IT'S NOT PROCRASTINATION IF YOU CALL IT REFACTORING",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "work-life-balance-is-on-the-roadmap-q4-probably--0da6d0",
+"title": "WORK-LIFE BALANCE IS ON THE ROADMAP (Q4, PROBABLY)",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "my-daily-standup-is-getting-out-of-bed-nightly-b-0b792b",
+"title": "MY DAILY STANDUP IS GETTING OUT OF BED",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 02",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "sudo-sleep-later-nightly-build-t-shirt-0c6c57",
+"title": "SUDO SLEEP LATER",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 01",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "green-build-good-night-nightly-build-t-shirt-036f24",
+"title": "GREEN BUILD, GOOD NIGHT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Drop 01",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "it-s-not-a-bug-it-s-unscoped-nightly-build-insul-09690e",
+"title": "IT'S NOT A BUG IT'S UNSCOPED",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "rm-rf-doubts-nightly-build-insulated-tumbler-0c63e4",
+"title": "rm -rf doubts",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "while-alive-build-nightly-build-insulated-tumble-00a9a8",
+"title": "while(alive){ build(); }",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "deploy-on-friday-i-dare-you-nightly-build-insula-096906",
+"title": "DEPLOY ON FRIDAY I DARE YOU",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "shipped-beats-perfect-nightly-build-insulated-tu-096903",
+"title": "SHIPPED BEATS PERFECT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "building-in-public-panicking-in-private-nightly--01d2de",
+"title": "BUILDING IN PUBLIC PANICKING IN PRIVATE",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "overnight-success-several-years-running-nightly--085a83",
+"title": "OVERNIGHT SUCCESS SEVERAL YEARS RUNNING",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "built-while-you-slept-nightly-build-insulated-tu-0b1563",
+"title": "BUILT WHILE YOU SLEPT",
+"kind": "Insulated Tumbler",
+"productType": "Tumbler",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "it-s-not-a-bug-it-s-unscoped-nightly-build-ceram-0b155f",
+"title": "IT'S NOT A BUG IT'S UNSCOPED",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "rm-rf-doubts-nightly-build-ceramic-mug-11oz-01d2ae",
+"title": "rm -rf doubts",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "while-alive-build-nightly-build-ceramic-mug-11oz-08665f",
+"title": "while(alive){ build(); }",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "deploy-on-friday-i-dare-you-nightly-build-cerami-085a60",
+"title": "DEPLOY ON FRIDAY I DARE YOU",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "shipped-beats-perfect-nightly-build-ceramic-mug--096d26",
+"title": "SHIPPED BEATS PERFECT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "building-in-public-panicking-in-private-nightly--0d2459",
+"title": "BUILDING IN PUBLIC PANICKING IN PRIVATE",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "overnight-success-several-years-running-nightly--08663c",
+"title": "OVERNIGHT SUCCESS SEVERAL YEARS RUNNING",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "built-while-you-slept-nightly-build-ceramic-mug--0634ca",
+"title": "BUILT WHILE YOU SLEPT",
+"kind": "Ceramic Mug 11oz",
+"productType": "Mug",
+"drop": "Originals",
+"colors": []
+},
+{
+"handle": "it-s-not-a-bug-it-s-unscoped-nightly-build-t-shi-0c62fb",
+"title": "IT'S NOT A BUG IT'S UNSCOPED",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "rm-rf-doubts-nightly-build-t-shirt-01d1be",
+"title": "rm -rf doubts",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "while-alive-build-nightly-build-t-shirt-0c62b6",
+"title": "while(alive){ build(); }",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "deploy-on-friday-i-dare-you-nightly-build-t-shir-063423",
+"title": "DEPLOY ON FRIDAY I DARE YOU",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "shipped-beats-perfect-nightly-build-t-shirt-08593d",
+"title": "SHIPPED BEATS PERFECT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "building-in-public-panicking-in-private-nightly--0d230a",
+"title": "BUILDING IN PUBLIC PANICKING IN PRIVATE",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "overnight-success-several-years-running-nightly--063387",
+"title": "OVERNIGHT SUCCESS SEVERAL YEARS RUNNING",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+},
+{
+"handle": "built-while-you-slept-nightly-build-t-shirt-063299",
+"title": "BUILT WHILE YOU SLEPT",
+"kind": "T-Shirt",
+"productType": "Tee",
+"drop": "Originals",
+"colors": [
+{
+"name": "Black"
+},
+{
+"name": "Navy"
+},
+{
+"name": "Dark Grey Heather"
+},
+{
+"name": "Athletic Heather"
+},
+{
+"name": "Natural"
+},
+{
+"name": "White"
+}
+]
+}
+]
