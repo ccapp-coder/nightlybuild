@@ -1,7 +1,7 @@
 // Nightly Build storefront Worker: static assets + /api/* (Printify + Stripe).
 import type { Catalog, Env, NBProduct } from "./types.ts";
 import { movedProduct } from "./redirects.ts";
-import { getCatalog, findProduct, findVariant } from "./printify.ts";
+import { getCatalog, findProduct, findVariant, cleanDescription } from "./printify.ts";
 import { createCheckoutSession, verifyWebhook, retrieveSession, STORE_TAG, type CheckoutLine } from "./stripe.ts";
 import { chargedShippingCents, flatRule, freeShippingOver, roundUpEnabled, shipCountry, type ShipLine } from "./shipping.ts";
 import { fulfillOrder } from "./fulfillment.ts";
@@ -123,7 +123,7 @@ async function serveProductPage(
   const fullName = productName(product);
   const title = `${fullName} | nightly build`;
   const description = clamp(
-    product.description || `${product.productType} from Nightly Build, printed on demand.`
+    cleanDescription(product.description) || `${product.productType} from Nightly Build, printed on demand.`
   );
   const image = product.images[0] ?? `${SITE_ORIGIN}/img/og.png`;
 
@@ -562,7 +562,7 @@ function publicProduct(p: NBProduct, full = false) {
   if (!full) return base;
   return {
     ...base,
-    description: p.description,
+    description: cleanDescription(p.description),
     variants: p.variants
       .filter((v) => v.is_enabled)
       .map((v) => ({

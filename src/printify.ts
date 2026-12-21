@@ -306,6 +306,21 @@ export function slugify(title: string, id: string): string {
   return base ? `${base}-${suffix}` : suffix;
 }
 
+/**
+ * The generated descriptions open with the title in quotes. A title that already holds
+ * quotes (GIT COMMIT -M "ONE MORE THING") then reads with doubled quotes, so drop the outer
+ * pair on that opening line. Done at render time so cached catalogs are fixed too.
+ * 2026-12-21.
+ */
+export function cleanDescription(desc: string): string {
+  const s = String(desc ?? "");
+  const nl = s.indexOf("\n");
+  const first = nl === -1 ? s : s.slice(0, nl);
+  const m = first.trim().match(/^"(.*)"$/);
+  if (!m || !m[1].includes('"')) return s;
+  return m[1] + (nl === -1 ? "" : s.slice(nl));
+}
+
 function stripHtml(html: string): string {
   return html
     .replace(/<\s*br\s*\/?\s*>/gi, "\n")

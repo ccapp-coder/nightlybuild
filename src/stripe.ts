@@ -31,7 +31,11 @@ export function brandingFields(siteUrl: string): Record<string, string> {
     "branding_settings[icon][type]": "url",
     "branding_settings[icon][url]": `${siteUrl}/brand/stripe-icon.png`,
     "branding_settings[background_color]": "#0b0d10", // --bg
-    "branding_settings[button_color]": "#3ccf5e", // --green
+    // Stripe picks the button's text colour itself and puts WHITE on our green. White on
+    // the site's #3ccf5e is 2.04:1 (fails WCAG AA), so Checkout gets a deeper green: white
+    // on #1f7a37 is 5.39:1. Stripe has no text-colour setting; secondary text (white at
+    // 60 to 65%) on #0b0d10 already measures 7.3 to 8.4:1. 2026-12-21.
+    "branding_settings[button_color]": "#1f7a37",
   };
 }
 

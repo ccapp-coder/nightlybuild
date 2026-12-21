@@ -190,7 +190,9 @@ async function printAreas(template, type, d) {
 }
 
 function description(title) {
-  return `"${title}"\n\nPart of Nightly Build, the line for people who build after the day job. Clean monospace, dark-mode-first, made for builders who would rather build than brag.\n\nPrinted on demand, built to last, and shipped while you sleep.`;
+  // A title with its own quotes is not wrapped again (no doubled quotes). 2026-12-21.
+  const opener = title.includes('"') ? title : `"${title}"`;
+  return `${opener}\n\nPart of Nightly Build, the line for people who build after the day job. Clean monospace, dark-mode-first, made for builders who would rather build than brag.\n\nPrinted on demand, built to last, and shipped while you sleep.`;
 }
 
 async function main() {

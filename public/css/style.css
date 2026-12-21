@@ -337,8 +337,14 @@ p { margin: 0 0 1em; color: var(--text); text-wrap: pretty; }
 .drawer-foot { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
 
 .line { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: center; }
-.line-thumb { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; background: #07090b; border: 1px solid var(--line); }
-.line-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* Cart thumbnails sit on a light neutral tile with a soft border, so black and navy
+   garments read clearly on the dark cart. The image is contained with a little inset, so
+   the tile shows around any mockup, light or dark. 2026-12-21. */
+.line-thumb {
+  display: block; width: 64px; height: 64px; border-radius: 8px; overflow: hidden;
+  background: #eeece6; border: 1px solid rgba(237, 235, 228, 0.28); padding: 3px;
+}
+.line-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 5px; }
 .line-title { font-family: var(--mono); font-size: 0.85rem; }
 .line-variant { color: var(--muted); font-size: 0.78rem; }
 .line-remove { background: none; border: 0; color: var(--muted-dim); font-size: 0.75rem; cursor: pointer; padding: 4px 0; }
