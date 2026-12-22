@@ -10,13 +10,15 @@
 
   var all = [];
   var view = [];
-  var state = { type: "", color: "", drop: "", sort: "newest" };
+  var state = { q: "", type: "", color: "", drop: "", sort: "newest" };
+  var searchInput = document.querySelector("[data-search]");
+  var searchForm = document.querySelector("[data-search-form]");
 
   // The placeholder cards are already in shop.html (no layout shift on first paint).
 
   NB.getCatalog()
     .then(function (products) {
-      all = products.map(function (p, idx) { return Object.assign({ _i: idx }, p); });
+      all = products.map(function (p, idx) { var o = Object.assign({ _i: idx }, p); o._hay = NBSearch.haystack(o); return o; });
       buildFilters(all);
       applyURL();
       apply();
@@ -67,7 +69,7 @@
   }
 
   function apply() {
-    view = all.filter(function (p) {
+    view = NBSearch.search(all, state.q).filter(function (p) {
       if (state.type && p.productType !== state.type) return false;
       if (state.drop && p.drop !== state.drop) return false;
       if (state.color && !p.colors.some(function (c) { return c.name === state.color; })) return false;
@@ -95,7 +97,9 @@
       return '<section class="drop-section">' + head +
         // Only the first row of the first section is above the fold on a phone.
         '<div class="grid">' + NB.cards(items, gi === 0 ? 4 : 0) + "</div></section>";
-    }).join("") || '<p class="muted">Nothing matches those filters.</p>';
+    }).join("") || (state.q
+      ? '<p class="muted">Nothing matches &ldquo;' + NB.esc(state.q) + '&rdquo;. Try a word from a design, or hoodie, tee, mug or tumbler.</p>'
+      : '<p class="muted">Nothing matches those filters.</p>');
 
     if (countEl) countEl.textContent = view.length + " item" + (view.length === 1 ? "" : "s");
     if (loadMoreBtn) loadMoreBtn.style.display = "none";
@@ -109,7 +113,25 @@
   }
   function applyURL() {
     var q = new URLSearchParams(location.search);
-    ["type", "color", "drop", "sort"].forEach(function (k) { if (q.get(k)) state[k] = q.get(k); });
+    ["q", "type", "color", "drop", "sort"].forEach(function (k) { if (q.get(k)) state[k] = q.get(k); });
+    if (searchInput) searchInput.value = state.q;
+  }
+
+  // Search filters as you type; Enter (or the phone keyboard's Search key) just closes the
+  // keyboard. The query lives in the URL (?q=), so a search can be shared or come from 404.
+  var searchTimer = null;
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { state.q = searchInput.value.trim(); syncURL(); if (all.length) apply(); }, 120);
+    });
+  }
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      state.q = searchInput.value.trim(); syncURL(); if (all.length) apply();
+      searchInput.blur();
+    });
   }
 
   var openBtn = document.querySelector("[data-open-filters]");
