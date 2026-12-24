@@ -77,13 +77,25 @@
     });
     if (state.sort === "price-asc") view.sort(function (a, b) { return a.priceMin - b.priceMin; });
     else if (state.sort === "price-desc") view.sort(function (a, b) { return b.priceMin - a.priceMin; });
-    else view.sort(function (a, b) { return a._i - b._i; });
+    // While searching, "Newest" keeps the search's own ranking (name matches first).
+    else if (!state.q) view.sort(function (a, b) { return a._i - b._i; });
 
     filtersHost.querySelectorAll("[data-f]").forEach(function (sel) { sel.value = state[sel.getAttribute("data-f")]; });
     render();
   }
 
   function render() {
+    // Search results are one ranked list; grouping them by drop would bury the best match.
+    if (state.q && view.length) {
+      grid.className = "shop-groups";
+      grid.style.display = "block";
+      grid.innerHTML = '<section class="drop-section"><div class="drop-head"><h2 class="mono">Results for &ldquo;' +
+        NB.esc(state.q) + '&rdquo;</h2><span class="muted mono">' + view.length + " item" + (view.length === 1 ? "" : "s") +
+        '</span></div><div class="grid">' + NB.cards(view, 4) + "</div></section>";
+      if (countEl) countEl.textContent = view.length + " item" + (view.length === 1 ? "" : "s");
+      if (loadMoreBtn) loadMoreBtn.style.display = "none";
+      return;
+    }
     var groups = {};
     view.forEach(function (p) { var d = p.drop || "More"; (groups[d] = groups[d] || []).push(p); });
     var keys = Object.keys(groups).sort(function (a, b) { return dropRank(a) - dropRank(b); });

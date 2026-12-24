@@ -105,3 +105,20 @@ test("search: words combine, everyday words map to the catalog's, nonsense finds
   assert.equal(search(CATALOG, "zzzqqq").length, 0);
   assert.equal(search(CATALOG, "").length, CATALOG.length);
 });
+
+// ---- 2026-12-23 (Cowork round 8): name matches rank first ----
+
+test("search: 'coffee' puts both coffee designs above the mugs and tumblers it reaches by alias", () => {
+  const hits = search(CATALOG, "coffee");
+  const named = CATALOG.filter((p) => /\bCOFFEE\b/.test(p.title)).length;
+  assert.equal(named, 8);
+  assert.ok(hits.slice(0, named).every((p) => /\bCOFFEE\b/.test(p.title)), hits.slice(0, named).map((p) => p.title).join(" / "));
+  assert.ok(hits.length > named, "the mugs and tumblers still follow");
+});
+
+test("search: a name match beats a type match, and ties keep catalog order", () => {
+  const hits = search(CATALOG, "hoodie");
+  assert.deepEqual([...hits].map((p) => p.handle), CATALOG.filter((p) => p.productType === "Hoodie").map((p) => p.handle));
+  const mixed = search(CATALOG, "coffee mug");
+  assert.ok(/COFFEE/.test(mixed[0].title) && mixed[0].productType === "Mug", mixed[0].title);
+});
