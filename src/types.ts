@@ -62,6 +62,7 @@ export interface NBProduct {
   colors: NBColor[];
   sizes: string[];
   images: string[]; // gallery, front/default first
+  colorImages?: Record<string, string[]>; // colour name -> its own photos, front first
   variants: NBVariant[];
   // Needed server-side for Printify order creation:
   blueprint_id: number | null;

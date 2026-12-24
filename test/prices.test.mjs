@@ -49,7 +49,7 @@ const SHIP = {
 };
 
 function makeEnv(overrides = {}) {
-  const kv = new Map(Object.entries({ "catalog:v3": { updatedAt: Date.now(), products: RAW }, ...SHIP }));
+  const kv = new Map(Object.entries({ "catalog:v4": { updatedAt: Date.now(), products: RAW }, ...SHIP }));
   return {
     ...VARS,
     STRIPE_SECRET_KEY: "sk_test_dummy",
@@ -255,14 +255,13 @@ test("every page's top bar matches US_FREE_SHIPPING_OVER_CENTS, worded or more",
 });
 
 test("right after deploy, the old cached catalog is served at once and rebuilt in the background", async () => {
-  const strip = (p) => ({ ...p, variants: p.variants.map(({ cost, ...v }) => v) });
   const env = makeEnv();
-  await env.CATALOG_KV.put("catalog:v3", "null");
-  await env.CATALOG_KV.put("catalog:v2", JSON.stringify({ updatedAt: Date.now(), products: RAW.map(strip) }));
+  await env.CATALOG_KV.put("catalog:v4", "null");
+  await env.CATALOG_KV.put("catalog:v3", JSON.stringify({ updatedAt: Date.now(), products: RAW }));
   const pending = [];
   const res = await worker.fetch(new Request("https://nightlybuild.test/api/product?handle=tee"), env, { waitUntil: (p) => pending.push(p) });
   const prices = (await res.json()).product.variants.map((v) => v.price);
-  assert.deepEqual(prices, [2900, 2900, 3500], "the v2 copy has no costs, so it prices as before");
-  assert.equal(pending.length, 1, "a v3 rebuild was started in the background");
+  assert.deepEqual(prices, [2900, 2900, 3200], "the v3 copy carries costs, so prices do not move");
+  assert.equal(pending.length, 1, "a v4 rebuild was started in the background");
   await Promise.allSettled(pending);
 });

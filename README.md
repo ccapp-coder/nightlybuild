@@ -175,9 +175,16 @@ Every product of a type has the same costs (read 2026-12-17, all 288 products):
 | Tumbler | 20oz (black, white) | $21.79 | $49 | $49 |
 
 Before, the 2XL tee carried Printify's +$6 retail upcharge and the 2XL hoodie carried none.
-The cached catalog moved to KV key `catalog:v3` (v3 variants carry cost). The first
-request after deploy serves the old `catalog:v2` copy, priced the old way, and builds v3 in
-the background; from then on every price follows cost.
+
+The cached catalog lives in KV under `catalog:v4` (v3 added variant costs, v4 added photos
+per colour). The first request after the v4 deploy serves the `catalog:v3` copy, at the same
+prices, and builds v4 in the background.
+
+### Photos match the colour
+
+The product page shows only photos of the chosen colour. `colorImages` on each product maps
+a colour to its own photos, using the `variant_ids` Printify puts on every image. If a
+colour has no photos there, the page shows its one variant photo, never another colour's.
 
 ### Shipping
 

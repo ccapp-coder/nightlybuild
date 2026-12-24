@@ -92,7 +92,7 @@
           var avail = sizesForColor(state.color);
           if (hasSizes() && avail.indexOf(state.size) === -1) state.size = avail[0] || state.size;
           var av = active();
-          if (av && av.image) state.img = av.image;
+          state.img = (av && av.image) || NB.photosFor(P, state.color)[0] || null;
           render();
         });
       });
@@ -103,10 +103,11 @@
   }
 
   function render() {
-    // gallery
-    var imgs = P.images.slice();
+    // gallery: photos of the chosen colour only
+    var imgs = NB.photosFor(P, state.color).slice();
     if (state.img && imgs.indexOf(state.img) === -1) imgs.unshift(state.img);
     var main = root.querySelector("[data-main]");
+    main.hidden = !state.img; // better no photo than another colour's
     if (state.img && main.getAttribute("data-src") !== state.img) {
       main.setAttribute("data-src", state.img);
       var set = NB.srcset(state.img);

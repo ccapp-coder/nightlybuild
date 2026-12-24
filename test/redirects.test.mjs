@@ -34,7 +34,7 @@ const handleOf = (newId) => CATALOG.find((p) => p.id === newId).handle;
 
 const NOT_FOUND_HTML = readFileSync(new URL("../public/404.html", import.meta.url), "utf8");
 function makeEnv(products = CATALOG) {
-  const kv = new Map([["catalog:v3", { updatedAt: Date.now(), products }]]);
+  const kv = new Map([["catalog:v4", { updatedAt: Date.now(), products }]]);
   return {
     RETAIL_PRICES_CENTS: "Hoodie=5700,Tee=2900,Mug=1900,Tumbler=4900",
     CATALOG_KV: { get: async (k) => (kv.has(k) ? structuredClone(kv.get(k)) : null), put: async (k, v) => kv.set(k, JSON.parse(v)) },
