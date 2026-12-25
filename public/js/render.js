@@ -47,6 +47,19 @@
     return new Array(n).fill(one).join("");
   }
 
+  /**
+   * The gallery for one colour: only photos of that colour. Products without colours (mugs)
+   * show everything. Data from before colorImages existed falls back to the colour's one
+   * variant photo, never to another colour's.
+   */
+  NB.photosFor = function (p, color) {
+    if (!color) return p.images;
+    var own = (p.colorImages || {})[color];
+    if (own && own.length) return own;
+    var v = p.variants.find(function (x) { return x.color === color && x.image; });
+    return v ? [v.image] : [];
+  };
+
   NB.cardHtml = function (p) { return cardHtml(p); };
   /** Cards for a list, the first `eager` of them loaded at once (above the fold). */
   NB.cards = function (list, eager) {

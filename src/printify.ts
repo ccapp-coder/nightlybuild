@@ -3,12 +3,12 @@ import type { Env, Catalog, NBProduct, NBVariant, NBColor } from "./types.ts";
 import { parsePriceTable, priceCatalog } from "./pricing.ts";
 
 const PRINTIFY_API = "https://api.printify.com/v1";
-// v3: variants carry Printify's production cost (size upcharges follow it).
-// v2: products carry a display title and a kind. v1 entries simply expire.
-const CACHE_KEY = "catalog:v3";
-const LOCK_KEY = "catalog:v3:lock";
+// v4: products carry their photos per colour. v3: variants carry Printify's production
+// cost (size upcharges follow it). Older entries simply expire.
+const CACHE_KEY = "catalog:v4";
+const LOCK_KEY = "catalog:v4:lock";
 /** Read once after a deploy, so the first visitor doesn't wait on a full rebuild. */
-const LEGACY_KEY = "catalog:v2";
+const LEGACY_KEY = "catalog:v3";
 /** After this the catalog is served stale while a fresh copy is built in the background. */
 const FRESH_MS = 10 * 60 * 1000;
 /** KV keeps a copy this long, so a visitor almost never waits on a full Printify rebuild. */
@@ -39,8 +39,9 @@ async function getRawCatalog(env: Env, refresh: boolean, ctx?: ExecutionContext)
       }
       return cached;
     }
-    // Right after the v3 deploy only: serve the v2 copy (no costs, so it prices exactly as
-    // before) and build v3 in the background. Without ctx there is no background, so build now.
+    // Right after the v4 deploy only: serve the v3 copy (same prices; without the photo map
+    // each colour shows its one variant photo) and build v4 in the background. Without ctx
+    // there is no background, so build now.
     if (ctx) {
       const legacy = await env.CATALOG_KV.get<Catalog>(LEGACY_KEY, "json");
       if (legacy) {
@@ -196,13 +197,23 @@ function normalizeProduct(p: any): NBProduct | null {
   // Gallery: the lead colour's images first, then front/default images, deduped by src.
   const lead = colors.length ? new Set(enabled.filter((v) => v.color === colors[0].name).map((v) => v.id)) : null;
   const ofLead = (im: any) => (lead && (im.variant_ids ?? []).some((id: number) => lead.has(id)) ? 0 : 1);
+  const sorted = [...images].sort((a, b) => ofLead(a) - ofLead(b) || imageSort(a, b));
   const gallery: string[] = [];
   const seenSrc = new Set<string>();
-  for (const im of [...images].sort((a, b) => ofLead(a) - ofLead(b) || imageSort(a, b))) {
+  for (const im of sorted) {
     if (im.src && !seenSrc.has(im.src)) {
       seenSrc.add(im.src);
       gallery.push(im.src);
     }
+  }
+
+  // Each colour's own photos, from Printify's variant_ids. Taken from the full list, not the
+  // 12 kept in `images`, which run out before the last colours' back and folded photos.
+  const colorImages: Record<string, string[]> = {};
+  for (const { name: color } of colors) {
+    const ids = new Set(enabled.filter((v) => v.color === color).map((v) => v.id));
+    const own = sorted.filter((im) => im.src && (im.variant_ids ?? []).some((id: number) => ids.has(id)));
+    colorImages[color] = [...new Set(own.map((im) => String(im.src)))];
   }
 
   const tags: string[] = Array.isArray(p.tags) ? p.tags.map((t: any) => String(t)) : [];
@@ -225,6 +236,7 @@ function normalizeProduct(p: any): NBProduct | null {
     colors,
     sizes,
     images: gallery.slice(0, 12),
+    colorImages,
     variants,
     blueprint_id: typeof p.blueprint_id === "number" ? p.blueprint_id : null,
     print_provider_id: typeof p.print_provider_id === "number" ? p.print_provider_id : null,

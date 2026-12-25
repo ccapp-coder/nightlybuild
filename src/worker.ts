@@ -598,6 +598,7 @@ function publicProduct(p: NBProduct, full = false) {
   return {
     ...base,
     description: cleanDescription(p.description),
+    colorImages: p.colorImages,
     variants: p.variants
       .filter((v) => v.is_enabled)
       .map((v) => ({
